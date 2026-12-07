@@ -2,13 +2,17 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#155DFC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>UrjaPlus - Excellence in Healthcare With Compassionate Care</title>
+	<link rel="icon" type="image/png" href="images/logo.png">
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +26,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -39,6 +43,7 @@
                         'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
                         'card': '0 15px 35px -5px rgba(21, 93, 252, 0.08)',
                         'float': '0 20px 45px -10px rgba(15, 23, 42, 0.14)',
+                        'appDock': '0 -6px 24px -4px rgba(15, 23, 42, 0.10)',
                     }
                 }
             }
@@ -46,17 +51,28 @@
     </script>
 
     <style>
-        /* Custom animations and subtle decorative shapes */
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
             color: #0F172A;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: rgba(21, 93, 252, 0.12);
         }
         h1, h2, h3, h4, h5, h6, .font-heading {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
         }
-        
-        /* Floating Animation for Hero Cards */
+
+        .safe-bottom {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
@@ -72,16 +88,24 @@
             animation: floatDelayed 6s ease-in-out infinite;
         }
 
-        /* Hero Abstract Background Waves */
         .hero-bg-pattern {
             background-color: #FAFCFF;
             background-image: 
-                radial-gradient(circle at 12% 20%, rgba(21, 93, 252, 0.04) 0%, transparent 45%),
-                radial-gradient(circle at 85% 30%, rgba(21, 93, 252, 0.06) 0%, transparent 50%),
-                radial-gradient(circle at 50% 85%, rgba(21, 93, 252, 0.03) 0%, transparent 50%);
+                radial-gradient(circle at 12% 20%, rgba(21, 93, 252, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(21, 93, 252, 0.07) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(21, 93, 252, 0.04) 0%, transparent 50%);
         }
 
-        /* Custom Scrollbar */
+        .bottom-nav-item.active {
+            color: #155DFC;
+            font-weight: 700;
+        }
+        .bottom-nav-item.active .nav-icon-wrap {
+            background-color: #E8F0FE;
+            color: #155DFC;
+            transform: translateY(-1px);
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -97,96 +121,177 @@
         }
     </style>
 </head>
-<body class="bg-white antialiased selection:bg-brand-blue selection:text-white">
+<body class="bg-white antialiased selection:bg-brand-blue selection:text-white pb-20 lg:pb-0">
 
     <!-- =================================================================
-         HEADER / NAVIGATION BAR (Matching Reference Image)
+         HEADER / NAVIGATION BAR (Website Icon visible on Laptop & Mobile)
     ================================================================== -->
-    <header id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
+    <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center h-16 sm:h-20">
                 
-                <!-- Brand Logo: UrjaPlus -->
-                <a href="#home" class="flex items-center gap-2 group">
-                    <span class="font-heading text-2xl sm:text-[26px] font-extrabold tracking-tight text-brand-navy">
-                        Urja<span class="text-brand-blue">Plus</span>
+                <!-- Brand Logo: Website Icon + UrjaPlus -->
+                <div class="flex items-center gap-2.5">
+<a href="index.html" class="flex items-center gap-2.5 group active:scale-95 transition-transform">
+    <img 
+        src="images/urjaplus-logo.webp" 
+        alt="UrjaPlus Logo" 
+        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain shrink-0"
+    />
+    <span class="font-heading text-2xl sm:text-[26px] font-extrabold tracking-tight text-brand-navy">
+        Urja<span class="text-brand-blue">Plus</span>
+    </span>
+</a>
+                    <span class="lg:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[10px] font-bold tracking-wide">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        24/7 APP
                     </span>
-                </a>
+                </div>
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center space-x-7 text-[15px] font-medium text-slate-600">
-                    <a href="#home" class="nav-link relative py-2 text-brand-blue font-semibold">
+                    <a href="index.html" data-i18n="nav_home" class="nav-link relative py-2 text-brand-blue font-semibold">
                         Home
                         <span class="absolute bottom-0 left-0 w-full h-[2.5px] bg-brand-blue rounded-full"></span>
                     </a>
-                    <a href="#about" class="nav-link hover:text-brand-blue transition-colors py-2">About</a>
-                    <a href="#departments" class="nav-link hover:text-brand-blue transition-colors py-2">Departments</a>
-                    <a href="#services" class="nav-link hover:text-brand-blue transition-colors py-2">Services</a>
-                    <a href="#doctors" class="nav-link hover:text-brand-blue transition-colors py-2">Doctors</a>
+                    <a href="about-us.html" data-i18n="nav_about" class="nav-link hover:text-brand-blue transition-colors py-2">About Us</a>
+					<a href="articles.html" data-i18n="nav_articles" class="nav-link hover:text-brand-blue transition-colors py-2">Articles</a>
+                    <a href="media-gallery.html" data-i18n="nav_gallery" class="nav-link hover:text-brand-blue transition-colors py-2">Media Gallery</a>
+                    <a href="contact-us.html" data-i18n="nav_contact" class="nav-link hover:text-brand-blue transition-colors py-2">Contact Us</a>
                     
-                    <!-- More Pages Dropdown -->
                     <div class="relative group">
                         <button class="flex items-center gap-1 hover:text-brand-blue transition-colors py-2 focus:outline-none">
-                            <span>More Pages</span>
+                            <span data-i18n="nav_legal">Legal & Policies</span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
                         </button>
                         <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-float border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                            <a href="#why-us" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Why Choose UrjaPlus</a>
-                            <a href="#testimonials" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Patient Reviews (4.9★)</a>
-                            <a href="#appointment" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Online Appointment</a>
-                            <a href="#services" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Health Checkup Plans</a>
+                            <a href="disclaimer.html" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Disclaimer</a>
+                            <a href="privacy-policy.html" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Privacy Policy</a>
+                            <a href="terms-of-service.html" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Terms of Service</a>
+                            <a href="cookie-policy.html" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Cookie Policy</a>
                         </div>
                     </div>
 
-                    <!-- Dropdown Menu -->
-                    <div class="relative group">
-                        <button class="flex items-center gap-1 hover:text-brand-blue transition-colors py-2 focus:outline-none">
-                            <span>Dropdown</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
-                        </button>
-                        <div class="absolute left-0 mt-1 w-48 bg-white rounded-2xl shadow-float border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                            <a href="#departments" onclick="selectDeptTab('cardiology')" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Cardiology Wing</a>
-                            <a href="#departments" onclick="selectDeptTab('neurology')" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Neurology Center</a>
-                            <a href="#departments" onclick="selectDeptTab('orthopedics')" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">Orthopedic Care</a>
-                            <a href="#departments" onclick="selectDeptTab('emergency')" class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-softBg hover:text-brand-blue transition-colors">24/7 Trauma Unit</a>
-                        </div>
-                    </div>
-
-                    <a href="#contact" class="nav-link hover:text-brand-blue transition-colors py-2">Contact</a>
+                    <a href="analytical-tools.html" data-i18n="nav_tools" class="nav-link hover:text-brand-blue transition-colors py-2">Analytical Tools</a>
                 </nav>
 
-                <!-- Mobile Hamburger Button -->
-                <div class="flex items-center lg:hidden">
-                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-brand-lightBlue hover:text-brand-blue transition-colors">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
+                <!-- Mobile Quick Action + Hamburger Button -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <a href="tel:+15559112468" aria-label="Emergency Call" class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center active:scale-90 transition-transform">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Open App Menu" aria-expanded="false" class="w-10 h-10 rounded-xl bg-brand-lightBlue/80 hover:bg-brand-blue text-brand-blue hover:text-white flex items-center justify-center active:scale-90 transition-all shadow-sm">
+                        <i id="hamburger-icon" data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
-            </div>
-        </div>
-
-        <!-- Mobile Slide-Down Navigation Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl bg-brand-lightBlue/60 text-brand-blue font-semibold">Home</a>
-            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50">About</a>
-            <a href="#departments" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50">Departments</a>
-            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50">Services</a>
-            <a href="#doctors" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50">Doctors</a>
-            <a href="#testimonials" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50">Patient Reviews</a>
-            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50">Contact</a>
-            <div class="pt-2">
-                <button onclick="openBookingModal()" class="w-full py-3 rounded-full bg-brand-blue text-white font-semibold text-sm shadow-md">
-                    Book Appointment
-                </button>
             </div>
         </div>
     </header>
 
     <!-- =================================================================
-         HERO SECTION (Exact Match to Attached Reference Design)
+         ATTRACTIVE MOBILE APP SLIDE-OVER HAMBURGER DRAWER
     ================================================================== -->
-    <section id="home" class="relative hero-bg-pattern pt-8 pb-16 lg:pt-12 lg:pb-24 overflow-hidden">
+    <div id="mobile-drawer-backdrop" onclick="closeMobileDrawer()" class="fixed inset-0 z-50 bg-brand-navy/60 backdrop-blur-xs opacity-0 invisible transition-opacity duration-300 lg:hidden"></div>
+
+    <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-[86%] max-w-sm bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between lg:hidden overflow-hidden">
+        <div class="p-5 overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+    <img src="images/urjaplus-logo.webp" alt="UrjaPlus Logo" class="w-9 h-9 rounded-xl object-contain shrink-0">
+    <div>
+        <span class="font-heading text-lg font-extrabold text-brand-navy block leading-none">
+            Urja<span class="text-brand-blue">Plus</span>
+        </span>
+        <span class="text-[11px] text-slate-400 font-medium">Mobile Care Navigator</span>
+    </div>
+</div>
+                <button onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-90 transition-transform">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Language Switcher -->
+            <div class="bg-brand-softBg border border-brand-blue/15 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-brand-navy flex items-center gap-1.5">
+                    <i data-lucide="languages" class="w-4 h-4 text-brand-blue"></i>
+                    <span data-i18n="lang_label">Language:</span>
+                </span>
+                <div class="inline-flex items-center gap-1.5">
+                    <button type="button" onclick="setSiteLanguage('mr')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-navy border border-slate-200 active:scale-95 transition-all">मराठी</button>
+                    <button type="button" onclick="setSiteLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-blue text-white active:scale-95 transition-all">English</button>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-brand-blue to-brand-darkBlue text-white rounded-2xl p-4 shadow-card">
+                <div class="flex items-center justify-between text-xs text-blue-100 mb-2">
+                    <span class="inline-flex items-center gap-1.5 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                        OPD Slots Open
+                    </span>
+                    <span class="bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">4.9★ Rated</span>
+                </div>
+                <p class="font-heading text-base font-extrabold">Next Slot: Today 2:30 PM</p>
+                <p class="text-xs text-blue-100 mt-0.5">Dr. Sarah Johnson • Cardiology</p>
+                <a href="appointment.html" class="mt-3 w-full py-2.5 rounded-xl bg-white text-brand-blue font-bold text-xs shadow-sm active:scale-95 transition-transform flex items-center justify-center gap-1.5">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                    Instant Appointment Booking
+                </a>
+            </div>
+
+            <div class="space-y-1">
+                <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Explore Pages</p>
+                <a href="index.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-lightBlue/70 text-brand-blue font-semibold text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="home" class="w-4 h-4"></i> <span data-i18n="nav_home">Home</span></span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+                </a>
+                <a href="about-us.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_about">About Us</span></span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                </a>
+                <a href="departments.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="layers" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_departments">Departments</span></span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                </a>
+                <a href="services.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="activity" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_services">Services</span></span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                </a>
+                <a href="doctors.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="stethoscope" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_doctors">Doctors</span></span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                </a>
+                <a href="testimonials.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="star" class="w-4 h-4 text-amber-500"></i> Patient Reviews</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                </a>
+                <a href="contact.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
+                    <span class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_contact">Contact</span></span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-t border-slate-100">
+            <a href="tel:+15559112468" class="flex items-center justify-between bg-white border border-slate-200/80 rounded-2xl p-3 shadow-xs active:scale-[0.98] transition-transform">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <p class="text-[10px] font-semibold text-slate-400 uppercase">24/7 Emergency</p>
+                        <p class="font-heading text-xs font-extrabold text-brand-navy">+1 (555) 911-2468</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-bold text-brand-blue">Call Now</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- =================================================================
+         HERO SECTION (Full-Size Attractive Marathi/English Switch Strip)
+    ================================================================== -->
+    <section id="home" class="relative hero-bg-pattern pt-3 pb-5 lg:pt-6 lg:pb-7 overflow-hidden">
         
-        <!-- Subtle Abstract Wave & Circle Decorative Shapes -->
         <svg class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-60" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M-100 180C180 120 340 420 620 360C900 300 1120 80 1520 160" stroke="#E2ECFF" stroke-width="45" stroke-linecap="round"/>
             <path d="M-120 520C200 460 460 720 780 620C1100 520 1260 320 1560 400" stroke="#EDF3FF" stroke-width="60" stroke-linecap="round"/>
@@ -196,29 +301,72 @@
         </svg>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
                 
-                <!-- LEFT COLUMN: Badges, Headline, Subtext, Metrics, CTAs & Hotline Card -->
-                <div class="lg:col-span-6 space-y-7">
+                <!-- LEFT COLUMN -->
+                <div class="lg:col-span-6 space-y-4 sm:space-y-5">
                     
                     <!-- Three Light-Blue Pill Badges -->
-                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
                             <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            Accredited
+                            <span data-i18n="badge_accredited">Accredited</span>
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
                             <i data-lucide="clock" class="w-4 h-4"></i>
-                            24/7 Emergency
+                            <span data-i18n="badge_emergency">24/7 Emergency</span>
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
                             <i data-lucide="star" class="w-4 h-4 fill-brand-blue text-brand-blue"></i>
-                            4.9/5 Rating
+                            <span data-i18n="badge_rating">4.9/5 Rating</span>
                         </span>
                     </div>
 
+                    <!-- Quick Action Strip (Unreduced Size) -->
+                    <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5">
+                        <a href="services.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 text-brand-navy text-xs sm:text-sm font-semibold shadow-2xs active:scale-95 transition-transform">
+                            <i data-lucide="video" class="w-4 h-4 text-brand-blue"></i>
+                            <span data-i18n="strip_video">Video Consult</span>
+                        </a>
+                        <a href="health-plans.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 text-brand-navy text-xs sm:text-sm font-semibold shadow-2xs active:scale-95 transition-transform">
+                            <i data-lucide="flask-conical" class="w-4 h-4 text-brand-blue"></i>
+                            <span data-i18n="strip_lab">Lab Checkup</span>
+                        </a>
+                        <a href="departments.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 text-brand-navy text-xs sm:text-sm font-semibold shadow-2xs active:scale-95 transition-transform">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-brand-blue"></i>
+                            <span data-i18n="strip_specialties">Specialties</span>
+                        </a>
+                    </div>
+
+                    <!-- Full-Size Attractive Marathi / English Language Switch Strip -->
+                    <div id="language-switch-strip" class="w-full rounded-2xl bg-gradient-to-r from-brand-blue/10 via-brand-lightBlue to-sky-100/90 border border-brand-blue/25 p-3 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-soft">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shadow-md shadow-brand-blue/25 shrink-0">
+                                <i data-lucide="languages" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-heading text-xs sm:text-sm font-extrabold text-brand-navy leading-tight">
+                                    <span data-i18n="lang_label">Language:</span>
+                                    <span id="active-lang-badge" class="ml-1 px-2 py-0.5 rounded-full bg-white text-brand-blue text-[11px] font-bold border border-brand-blue/20">English</span>
+                                </p>
+                                <p id="lang-sync-hint" class="text-[11px] sm:text-xs text-slate-600 font-medium mt-0.5">
+                                    Auto-applies across all pages opened from this site
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button type="button" id="btn-lang-mr" onclick="setSiteLanguage('mr')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-white text-brand-navy hover:bg-brand-lightBlue hover:text-brand-blue border border-slate-200/80 shadow-2xs">
+                                मराठी
+                            </button>
+                            <button type="button" id="btn-lang-en" onclick="setSiteLanguage('en')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-brand-blue text-white shadow-sm">
+                                English
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Main Headline -->
-                    <h1 class="font-heading text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-brand-navy leading-[1.15] tracking-tight">
+                    <h1 id="hero-headline" class="font-heading text-3xl sm:text-5xl xl:text-[54px] font-extrabold text-brand-navy leading-[1.15] tracking-tight">
                         Excellence in <br>
                         <span class="relative inline-block text-brand-blue">
                             Healthcare
@@ -229,60 +377,60 @@
                     </h1>
 
                     <!-- Subtext Paragraph -->
-                    <p class="text-slate-500 text-base sm:text-[17px] leading-relaxed max-w-xl">
+                    <p id="hero-subtext" class="text-slate-500 text-sm sm:text-[17px] leading-relaxed max-w-xl">
                         At UrjaPlus, we combine world-class medical innovation with deeply personalized human care. Our multidisciplinary team of board-certified specialists is dedicated to your family's lifelong health and recovery.
                     </p>
 
                     <!-- Three Key Metric Counters -->
-                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-1 max-w-md">
+                    <div class="grid grid-cols-3 gap-3 sm:gap-8 pt-0.5 max-w-md bg-white/70 lg:bg-transparent p-3 lg:p-0 rounded-2xl border border-slate-100 lg:border-0">
                         <div>
                             <div class="font-heading text-2xl sm:text-[32px] font-extrabold text-brand-blue leading-none">
                                 <span class="counter" data-target="15">15</span>+
                             </div>
-                            <p class="text-xs sm:text-[13px] text-slate-500 font-medium mt-1.5">Years Experience</p>
+                            <p data-i18n="metric_exp" class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Years Experience</p>
                         </div>
                         <div>
                             <div class="font-heading text-2xl sm:text-[32px] font-extrabold text-brand-blue leading-none">
                                 <span class="counter" data-target="5000">5000</span>+
                             </div>
-                            <p class="text-xs sm:text-[13px] text-slate-500 font-medium mt-1.5">Patients Treated</p>
+                            <p data-i18n="metric_patients" class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Patients Treated</p>
                         </div>
                         <div>
                             <div class="font-heading text-2xl sm:text-[32px] font-extrabold text-brand-blue leading-none">
                                 <span class="counter" data-target="50">50</span>+
                             </div>
-                            <p class="text-xs sm:text-[13px] text-slate-500 font-medium mt-1.5">Medical Experts</p>
+                            <p data-i18n="metric_experts" class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Medical Experts</p>
                         </div>
                     </div>
 
                     <!-- Two CTA Pill Buttons -->
-                    <div class="flex flex-wrap items-center gap-4 pt-1">
-                        <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/25 hover:shadow-brand-blue/40 transition-all duration-200 transform hover:-translate-y-0.5">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-0.5">
+                        <a href="appointment.html" data-i18n="cta_book" class="flex-1 sm:flex-initial text-center px-6 sm:px-7 py-3.5 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/25 hover:shadow-brand-blue/40 active:scale-95 transition-all duration-200 transform hover:-translate-y-0.5">
                             Book Appointment
-                        </button>
-                        <button onclick="openStoryModal()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-brand-softBg text-brand-blue border border-brand-blue/40 font-semibold text-sm sm:text-[15px] transition-all duration-200 transform hover:-translate-y-0.5">
+                        </a>
+                        <button type="button" onclick="openStoryModal()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-white hover:bg-brand-softBg text-brand-blue border border-brand-blue/40 font-semibold text-sm sm:text-[15px] active:scale-95 transition-all duration-200 transform hover:-translate-y-0.5">
                             <span class="w-5 h-5 rounded-full border border-brand-blue flex items-center justify-center">
                                 <i data-lucide="play" class="w-2.5 h-2.5 fill-brand-blue text-brand-blue ml-0.5"></i>
                             </span>
-                            Watch Our Story
+                            <span data-i18n="cta_story">Watch Our Story</span>
                         </button>
                     </div>
 
                     <!-- Wide Horizontal Emergency Hotline Card -->
-                    <div class="pt-1 max-w-lg">
-                        <div class="bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 shadow-soft hover:border-brand-blue/40 transition-colors">
-                            <div class="flex items-center gap-4">
-                                <a href="tel:+15559112468" class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center shrink-0 shadow-md shadow-brand-blue/25 hover:scale-105 transition-transform">
+                    <div class="pt-0.5 max-w-lg">
+                        <div class="bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-3.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-4 shadow-soft hover:border-brand-blue/40 transition-colors">
+                            <div class="flex items-center gap-3.5 sm:gap-4">
+                                <a href="tel:+15559112468" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-brand-blue text-white flex items-center justify-center shrink-0 shadow-md shadow-brand-blue/25 hover:scale-105 active:scale-95 transition-transform">
                                     <i data-lucide="phone" class="w-5 h-5 fill-white"></i>
                                 </a>
                                 <div>
-                                    <p class="text-xs text-slate-400 font-medium">Emergency Hotline</p>
+                                    <p data-i18n="hotline_label" class="text-[11px] sm:text-xs text-slate-400 font-medium">Emergency Hotline</p>
                                     <a href="tel:+15559112468" class="font-heading text-base sm:text-lg font-bold text-brand-navy hover:text-brand-blue transition-colors">
                                         +1 (555) 911-2468
                                     </a>
                                 </div>
                             </div>
-                            <button onclick="copyHotline()" title="Copy Phone Number" class="p-2.5 rounded-xl text-slate-400 hover:text-brand-blue hover:bg-brand-lightBlue/60 transition-colors">
+                            <button type="button" onclick="copyHotline()" title="Copy Phone Number" class="p-2.5 rounded-xl text-slate-400 hover:text-brand-blue hover:bg-brand-lightBlue/60 active:scale-90 transition-all">
                                 <i data-lucide="copy" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -290,14 +438,13 @@
 
                 </div>
 
-                <!-- RIGHT COLUMN: Rounded Healthcare Image & Overlapping Floating Cards -->
+                <!-- RIGHT COLUMN -->
                 <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
                     <div class="relative w-full max-w-[540px]">
                         
-                        <!-- Main Rounded Doctor Image Container -->
                         <div class="relative rounded-[24px] overflow-hidden shadow-2xl bg-slate-100 aspect-[4/4.2]">
                             <img 
-                                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=85" 
+                                src="Images/urja-plus-hero-image.webp" 
                                 alt="Smiling female healthcare specialist at UrjaPlus"
                                 onerror="this.src='https://placehold.co/800x850/E8F0FE/155DFC?text=UrjaPlus+Specialist'"
                                 class="w-full h-full object-cover object-top"
@@ -305,29 +452,27 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/10 via-transparent to-transparent pointer-events-none"></div>
                         </div>
 
-                        <!-- Top-Right Floating Card: Next Available Appointment -->
-                        <div class="animate-float-1 absolute top-5 right-4 sm:top-7 sm:right-6 bg-white rounded-2xl p-3.5 sm:p-4 shadow-float border border-slate-100 flex items-center gap-3.5 max-w-[235px]">
-                            <div class="w-11 h-11 rounded-xl bg-brand-lightBlue text-brand-blue flex items-center justify-center shrink-0">
+                        <div class="animate-float-1 absolute top-4 right-3 sm:top-7 sm:right-6 bg-white/95 backdrop-blur-xs rounded-2xl p-3 sm:p-4 shadow-float border border-slate-100 flex items-center gap-3 max-w-[215px] sm:max-w-[235px]">
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-lightBlue text-brand-blue flex items-center justify-center shrink-0">
                                 <i data-lucide="calendar-check" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-semibold text-slate-500">Next Available</p>
-                                <p class="font-heading text-sm sm:text-[15px] font-extrabold text-brand-navy leading-snug">Today 2:30 PM</p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">Dr. Sarah Johnson</p>
+                                <p data-i18n="float_next" class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Next Available</p>
+                                <p class="font-heading text-xs sm:text-[15px] font-extrabold text-brand-navy leading-snug">Today 2:30 PM</p>
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Dr. Sarah Johnson</p>
                             </div>
                         </div>
 
-                        <!-- Bottom-Left Floating Card: 4.9/5 Rating -->
-                        <div class="animate-float-2 absolute bottom-5 left-4 sm:bottom-7 sm:left-6 bg-white rounded-2xl px-5 py-4 shadow-float border border-slate-100 text-center">
-                            <div class="flex items-center justify-center gap-1 text-amber-400 mb-1.5">
-                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        <div class="animate-float-2 absolute bottom-4 left-3 sm:bottom-7 sm:left-6 bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-3 sm:px-5 sm:py-4 shadow-float border border-slate-100 text-center">
+                            <div class="flex items-center justify-center gap-0.5 sm:gap-1 text-amber-400 mb-1">
+                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
                             </div>
-                            <p class="font-heading text-lg font-extrabold text-brand-navy leading-none">4.9/5</p>
-                            <p class="text-[11px] text-slate-400 font-medium mt-1">1,234 Reviews</p>
+                            <p class="font-heading text-base sm:text-lg font-extrabold text-brand-navy leading-none">4.9/5</p>
+                            <p data-i18n="float_reviews" class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-1">1,234 Reviews</p>
                         </div>
 
                     </div>
@@ -338,56 +483,50 @@
     </section>
 
     <!-- =================================================================
-         SECTION 1: WHY CHOOSE URJAPLUS (4 Quick Feature Cards)
+         SECTION 1: WHY CHOOSE URJAPLUS
     ================================================================== -->
-    <section id="why-us" class="py-16 lg:py-20 bg-white relative">
+    <section id="why-us" class="py-5 lg:py-6 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Feature 1 -->
-                <div class="group bg-white rounded-2xl p-6 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
-                    <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
                         <i data-lucide="microscope" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-2">Advanced Diagnostics</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Advanced Diagnostics</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
                         Next-generation 3T MRI, low-dose CT scans, and automated NABL-accredited pathology labs for rapid accuracy.
                     </p>
                 </div>
 
-                <!-- Feature 2 -->
-                <div class="group bg-white rounded-2xl p-6 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
                         <i data-lucide="stethoscope" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-2">Expert Specialists</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Expert Specialists</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
                         Over 50+ fellowship-trained consultants bringing decades of clinical excellence across 18 medical specialties.
                     </p>
                 </div>
 
-                <!-- Feature 3 -->
-                <div class="group bg-white rounded-2xl p-6 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
                         <i data-lucide="building-2" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-2">Modern Facilities</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Modern Facilities</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
                         Zero-infection modular operation theaters, soothing private recovery suites, and 24/7 intensive cardiac care.
                     </p>
                 </div>
 
-                <!-- Feature 4 -->
-                <div class="group bg-white rounded-2xl p-6 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
                         <i data-lucide="file-heart" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-2">Digital Health Records</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Digital Health Records</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
                         Instant access to prescriptions, lab reports, and tele-consultations anytime through the UrjaPlus Patient Portal.
                     </p>
                 </div>
-
             </div>
         </div>
     </section>
@@ -395,11 +534,10 @@
     <!-- =================================================================
          SECTION 2: ABOUT US & OUR MISSION
     ================================================================== -->
-    <section id="about" class="py-16 lg:py-24 bg-brand-softBg/70">
+    <section id="about" class="py-5 lg:py-7 bg-brand-softBg/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
-                <!-- Left Image Collage -->
                 <div class="lg:col-span-6 relative">
                     <div class="grid grid-cols-12 gap-4 items-center">
                         <div class="col-span-7">
@@ -407,39 +545,37 @@
                                 src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=700&q=80" 
                                 alt="UrjaPlus medical consultation"
                                 onerror="this.src='https://placehold.co/600x700/E8F0FE/155DFC?text=Patient+Care'"
-                                class="rounded-[24px] shadow-soft w-full h-[360px] object-cover"
+                                class="rounded-[24px] shadow-soft w-full h-[280px] sm:h-[340px] object-cover"
                             />
                         </div>
                         <div class="col-span-5 space-y-4">
-                            <div class="bg-brand-blue text-white rounded-[24px] p-6 shadow-card">
-                                <i data-lucide="award" class="w-8 h-8 mb-3 opacity-90"></i>
-                                <p class="font-heading text-3xl font-extrabold">99.2%</p>
-                                <p class="text-xs text-blue-100 mt-1">Patient Satisfaction & Recovery Index</p>
+                            <div class="bg-brand-blue text-white rounded-[24px] p-4 sm:p-5 shadow-card">
+                                <i data-lucide="award" class="w-7 h-7 sm:w-8 sm:h-8 mb-2 opacity-90"></i>
+                                <p class="font-heading text-2xl sm:text-3xl font-extrabold">99.2%</p>
+                                <p class="text-[11px] sm:text-xs text-blue-100 mt-1">Patient Satisfaction & Recovery Index</p>
                             </div>
                             <img 
                                 src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" 
                                 alt="Modern diagnostic lab at UrjaPlus"
                                 onerror="this.src='https://placehold.co/500x450/E8F0FE/155DFC?text=Modern+Lab'"
-                                class="rounded-[24px] shadow-soft w-full h-[210px] object-cover"
+                                class="rounded-[24px] shadow-soft w-full h-[160px] sm:h-[200px] object-cover"
                             />
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Mission Content -->
-                <div class="lg:col-span-6 space-y-6">
+                <div class="lg:col-span-6 space-y-4">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider">
                         About UrjaPlus
                     </span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
                         Redefining Modern Medicine Through <span class="text-brand-blue">Empathy & Precision</span>
                     </h2>
-                    <p class="text-slate-600 text-base leading-relaxed">
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                         Founded with a singular vision to make world-class healthcare accessible, transparent, and deeply humane, UrjaPlus stands as a trusted beacon of medical excellence. Every treatment plan is tailored around the individual—not just the diagnosis.
                     </p>
 
-                    <!-- Checklist -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div class="flex items-center gap-3">
                             <span class="w-6 h-6 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
                                 <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
@@ -466,11 +602,11 @@
                         </div>
                     </div>
 
-                    <div class="pt-3 flex flex-wrap items-center gap-4">
-                        <a href="#doctors" class="px-6 py-3 rounded-full bg-brand-navy hover:bg-brand-blue text-white font-semibold text-sm transition-colors">
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="doctors.html" class="px-6 py-3 rounded-full bg-brand-navy hover:bg-brand-blue text-white font-semibold text-sm active:scale-95 transition-all">
                             Meet Our Specialists
                         </a>
-                        <a href="#departments" class="inline-flex items-center gap-2 text-brand-blue font-semibold text-sm hover:underline">
+                        <a href="departments.html" class="inline-flex items-center gap-2 text-brand-blue font-semibold text-sm hover:underline">
                             Explore All Departments
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
@@ -482,66 +618,48 @@
     </section>
 
     <!-- =================================================================
-         SECTION 3: MEDICAL DEPARTMENTS (Interactive Tabbed Explorer)
+         SECTION 3: MEDICAL DEPARTMENTS
     ================================================================== -->
-    <section id="departments" class="py-16 lg:py-24 bg-white">
+    <section id="departments" class="py-5 lg:py-7 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
+            <div class="text-center max-w-2xl mx-auto mb-5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
                     Centers of Excellence
                 </span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
                     Specialized <span class="text-brand-blue">Medical Departments</span>
                 </h2>
-                <p class="text-slate-500 mt-3 text-base">
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">
                     Select a clinical department below to explore our specialized treatments, diagnostic capabilities, and lead consultants.
                 </p>
             </div>
 
-            <!-- Department Interactive Filter Tabs -->
-            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="dept-tabs">
-                <button onclick="selectDeptTab('cardiology')" data-dept="cardiology" class="dept-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-blue text-white shadow-md shadow-brand-blue/20">
-                    Cardiology
-                </button>
-                <button onclick="selectDeptTab('neurology')" data-dept="neurology" class="dept-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">
-                    Neurology
-                </button>
-                <button onclick="selectDeptTab('orthopedics')" data-dept="orthopedics" class="dept-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">
-                    Orthopedics
-                </button>
-                <button onclick="selectDeptTab('pediatrics')" data-dept="pediatrics" class="dept-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">
-                    Pediatrics
-                </button>
-                <button onclick="selectDeptTab('dermatology')" data-dept="dermatology" class="dept-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">
-                    Dermatology
-                </button>
-                <button onclick="selectDeptTab('emergency')" data-dept="emergency" class="dept-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">
-                    Emergency Care
-                </button>
+            <div class="flex lg:flex-wrap lg:justify-center overflow-x-auto no-scrollbar gap-2.5 sm:gap-3 mb-5 pb-1" id="dept-tabs">
+                <button type="button" onclick="selectDeptTab('cardiology')" data-dept="cardiology" class="dept-tab active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-blue text-white shadow-md shadow-brand-blue/20">Cardiology</button>
+                <button type="button" onclick="selectDeptTab('neurology')" data-dept="neurology" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Neurology</button>
+                <button type="button" onclick="selectDeptTab('orthopedics')" data-dept="orthopedics" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Orthopedics</button>
+                <button type="button" onclick="selectDeptTab('pediatrics')" data-dept="pediatrics" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Pediatrics</button>
+                <button type="button" onclick="selectDeptTab('dermatology')" data-dept="dermatology" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Dermatology</button>
+                <button type="button" onclick="selectDeptTab('emergency')" data-dept="emergency" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Emergency Care</button>
             </div>
 
-            <!-- Dynamic Department Display Card -->
-            <div id="dept-content-box" class="bg-brand-softBg/60 border border-slate-100 rounded-[28px] p-6 sm:p-10 shadow-soft transition-all duration-300">
-                <!-- Populated dynamically via JS -->
-            </div>
-
+            <div id="dept-content-box" class="bg-brand-softBg/60 border border-slate-100 rounded-[28px] p-5 sm:p-7 shadow-soft transition-all duration-300"></div>
         </div>
     </section>
 
     <!-- =================================================================
          SECTION 4: FEATURED SERVICES & DIAGNOSTIC PACKAGES
     ================================================================== -->
-    <section id="services" class="py-16 lg:py-24 bg-brand-softBg/70">
+    <section id="services" class="py-5 lg:py-7 bg-brand-softBg/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
                         Preventive & Clinical Care
                     </span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
                         Featured Services & <span class="text-brand-blue">Health Packages</span>
                     </h2>
                 </div>
@@ -550,111 +668,61 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                
-                <!-- Package 1 -->
-                <div class="bg-white rounded-[24px] p-7 border border-slate-100 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold">Insurance Covered</span>
                             <span class="font-heading text-2xl font-extrabold text-brand-blue">$129</span>
                         </div>
                         <h3 class="font-heading text-xl font-bold text-brand-navy mb-2">UrjaPlus Essential Wellness</h3>
-                        <p class="text-sm text-slate-500 mb-6">Complete annual baseline checkup covering 45+ vital blood, liver, kidney, and thyroid biomarkers.</p>
-                        
-                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Complete Hemogram & Lipid Profile
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                HbA1c Diabetes & Thyroid Screening
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Digital Chest X-Ray & 12-Lead ECG
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Senior Physician Consultation
-                            </li>
+                        <p class="text-sm text-slate-500 mb-5">Complete annual baseline checkup covering 45+ vital blood, liver, kidney, and thyroid biomarkers.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Complete Hemogram & Lipid Profile</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> HbA1c Diabetes & Thyroid Screening</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Digital Chest X-Ray & 12-Lead ECG</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Senior Physician Consultation</li>
                         </ul>
                     </div>
-                    <button onclick="openBookingModal('Essential Wellness Checkup')" class="w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm transition-colors">
-                        Book This Package
-                    </button>
+                    <a href="appointment.html" class="block text-center w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm active:scale-95 transition-all">Book This Package</a>
                 </div>
 
-                <!-- Package 2 (Popular Highlight) -->
-                <div class="bg-brand-navy text-white rounded-[24px] p-7 shadow-float relative overflow-hidden flex flex-col justify-between transform md:-translate-y-2">
+                <div class="bg-brand-navy text-white rounded-[24px] p-6 shadow-float relative overflow-hidden flex flex-col justify-between transform md:-translate-y-1">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/20 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold">Most Popular</span>
                             <span class="font-heading text-2xl font-extrabold text-white">$249</span>
                         </div>
                         <h3 class="font-heading text-xl font-bold text-white mb-2">Comprehensive Cardiac & Full Body</h3>
-                        <p class="text-sm text-slate-300 mb-6">Deep preventive screening ideal for adults 35+ with advanced heart and metabolic diagnostics.</p>
-                        
-                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                75+ Lab Biomarkers + Vitamin D & B12
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                2D Echocardiography & TMT Stress Test
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Whole Abdomen Ultrasound Scan
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Cardiologist & Dietitian Review
-                            </li>
+                        <p class="text-sm text-slate-300 mb-5">Deep preventive screening ideal for adults 35+ with advanced heart and metabolic diagnostics.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-200 mb-6">
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> 75+ Lab Biomarkers + Vitamin D & B12</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> 2D Echocardiography & TMT Stress Test</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Whole Abdomen Ultrasound Scan</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Cardiologist & Dietitian Review</li>
                         </ul>
                     </div>
-                    <button onclick="openBookingModal('Comprehensive Cardiac Checkup')" class="w-full py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-lg shadow-brand-blue/30 transition-colors">
-                        Book Priority Screening
-                    </button>
+                    <a href="appointment.html" class="block text-center w-full py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-lg shadow-brand-blue/30 active:scale-95 transition-all">Book Priority Screening</a>
                 </div>
 
-                <!-- Package 3 -->
-                <div class="bg-white rounded-[24px] p-7 border border-slate-100 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+                <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">24/7 Available</span>
                             <span class="font-heading text-2xl font-extrabold text-brand-blue">$59</span>
                         </div>
                         <h3 class="font-heading text-xl font-bold text-brand-navy mb-2">Instant Tele-Health & Home Care</h3>
-                        <p class="text-sm text-slate-500 mb-6">Connect with UrjaPlus specialists via HD video or schedule home blood sample collection in 60 mins.</p>
-                        
-                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Same-Day Specialist Video Consult
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Free Doorstep Sample Collection
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                Digital Rx & Doorstep Pharmacy Delivery
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                                7-Day Free Follow-Up Chat
-                            </li>
+                        <p class="text-sm text-slate-500 mb-5">Connect with UrjaPlus specialists via HD video or schedule home blood sample collection in 60 mins.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Same-Day Specialist Video Consult</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Free Doorstep Sample Collection</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Digital Rx & Doorstep Pharmacy Delivery</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> 7-Day Free Follow-Up Chat</li>
                         </ul>
                     </div>
-                    <button onclick="openBookingModal('Tele-Health Consultation')" class="w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm transition-colors">
-                        Schedule Online Visit
-                    </button>
+                    <a href="appointment.html" class="block text-center w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm active:scale-95 transition-all">Schedule Online Visit</a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -662,154 +730,107 @@
     <!-- =================================================================
          SECTION 5: MEET OUR SPECIALISTS
     ================================================================== -->
-    <section id="doctors" class="py-16 lg:py-24 bg-white">
+    <section id="doctors" class="py-5 lg:py-7 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
+            <div class="text-center max-w-2xl mx-auto mb-5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
                     Our Medical Team
                 </span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
                     Meet Our <span class="text-brand-blue">Dedicated Specialists</span>
                 </h2>
-                <p class="text-slate-500 mt-3 text-base">
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">
                     Experienced physicians committed to listening carefully and delivering evidence-based care.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-                
-                <!-- Doctor 1 (Matches Hero Card: Dr. Sarah Johnson) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="group bg-white rounded-[24px] border border-slate-100 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300">
-                    <div class="relative h-64 bg-brand-softBg overflow-hidden">
-                        <img 
-                            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" 
-                            alt="Dr. Sarah Johnson"
-                            onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Sarah+Johnson'"
-                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        />
+                    <div class="relative h-60 bg-brand-softBg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dr. Sarah Johnson" onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Sarah+Johnson'" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-emerald-600 text-[11px] font-bold shadow-sm flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Available Today
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Available Today
                         </span>
                     </div>
                     <div class="p-5">
                         <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
                             <span class="text-brand-blue font-semibold">Chief Cardiologist</span>
-                            <span class="flex items-center gap-1 text-amber-500 font-bold">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9
-                            </span>
+                            <span class="flex items-center gap-1 text-amber-500 font-bold"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9</span>
                         </div>
                         <h3 class="font-heading text-lg font-bold text-brand-navy">Dr. Sarah Johnson</h3>
                         <p class="text-xs text-slate-500 mt-1 mb-4">MD, FACC • 14+ Years Experience</p>
-                        <button onclick="bookWithDoctor('Dr. Sarah Johnson', 'Cardiology')" class="w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs transition-colors">
-                            Book Visit
-                        </button>
+                        <a href="appointment.html" class="block text-center w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs active:scale-95 transition-all">Book Visit</a>
                     </div>
                 </div>
 
-                <!-- Doctor 2 -->
                 <div class="group bg-white rounded-[24px] border border-slate-100 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300">
-                    <div class="relative h-64 bg-brand-softBg overflow-hidden">
-                        <img 
-                            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" 
-                            alt="Dr. Aarav Mehta"
-                            onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Aarav+Mehta'"
-                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        />
+                    <div class="relative h-60 bg-brand-softBg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" alt="Dr. Aarav Mehta" onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Aarav+Mehta'" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-emerald-600 text-[11px] font-bold shadow-sm flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Available Today
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Available Today
                         </span>
                     </div>
                     <div class="p-5">
                         <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
                             <span class="text-brand-blue font-semibold">Senior Neurologist</span>
-                            <span class="flex items-center gap-1 text-amber-500 font-bold">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9
-                            </span>
+                            <span class="flex items-center gap-1 text-amber-500 font-bold"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9</span>
                         </div>
                         <h3 class="font-heading text-lg font-bold text-brand-navy">Dr. Aarav Mehta</h3>
                         <p class="text-xs text-slate-500 mt-1 mb-4">DM Neurology • 16+ Years Experience</p>
-                        <button onclick="bookWithDoctor('Dr. Aarav Mehta', 'Neurology')" class="w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs transition-colors">
-                            Book Visit
-                        </button>
+                        <a href="appointment.html" class="block text-center w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs active:scale-95 transition-all">Book Visit</a>
                     </div>
                 </div>
 
-                <!-- Doctor 3 -->
                 <div class="group bg-white rounded-[24px] border border-slate-100 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300">
-                    <div class="relative h-64 bg-brand-softBg overflow-hidden">
-                        <img 
-                            src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" 
-                            alt="Dr. Elena Rostova"
-                            onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Elena+Rostova'"
-                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-brand-blue text-[11px] font-bold shadow-sm">
-                            Next: Tomorrow
-                        </span>
+                    <div class="relative h-60 bg-brand-softBg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" alt="Dr. Elena Rostova" onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Elena+Rostova'" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-brand-blue text-[11px] font-bold shadow-sm">Next: Tomorrow</span>
                     </div>
                     <div class="p-5">
                         <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
                             <span class="text-brand-blue font-semibold">Lead Pediatrician</span>
-                            <span class="flex items-center gap-1 text-amber-500 font-bold">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 5.0
-                            </span>
+                            <span class="flex items-center gap-1 text-amber-500 font-bold"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 5.0</span>
                         </div>
                         <h3 class="font-heading text-lg font-bold text-brand-navy">Dr. Elena Rostova</h3>
                         <p class="text-xs text-slate-500 mt-1 mb-4">MD Pediatrics • 12+ Years Experience</p>
-                        <button onclick="bookWithDoctor('Dr. Elena Rostova', 'Pediatrics')" class="w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs transition-colors">
-                            Book Visit
-                        </button>
+                        <a href="appointment.html" class="block text-center w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs active:scale-95 transition-all">Book Visit</a>
                     </div>
                 </div>
 
-                <!-- Doctor 4 -->
                 <div class="group bg-white rounded-[24px] border border-slate-100 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300">
-                    <div class="relative h-64 bg-brand-softBg overflow-hidden">
-                        <img 
-                            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" 
-                            alt="Dr. Marcus Vance"
-                            onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Marcus+Vance'"
-                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        />
+                    <div class="relative h-60 bg-brand-softBg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Marcus Vance" onerror="this.src='https://placehold.co/400x450/E8F0FE/155DFC?text=Dr.+Marcus+Vance'" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-emerald-600 text-[11px] font-bold shadow-sm flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Available Today
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Available Today
                         </span>
                     </div>
                     <div class="p-5">
                         <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
                             <span class="text-brand-blue font-semibold">Orthopedic Surgeon</span>
-                            <span class="flex items-center gap-1 text-amber-500 font-bold">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9
-                            </span>
+                            <span class="flex items-center gap-1 text-amber-500 font-bold"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9</span>
                         </div>
                         <h3 class="font-heading text-lg font-bold text-brand-navy">Dr. Marcus Vance</h3>
                         <p class="text-xs text-slate-500 mt-1 mb-4">MS Ortho • 15+ Years Experience</p>
-                        <button onclick="bookWithDoctor('Dr. Marcus Vance', 'Orthopedics')" class="w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs transition-colors">
-                            Book Visit
-                        </button>
+                        <a href="appointment.html" class="block text-center w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs active:scale-95 transition-all">Book Visit</a>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
     <!-- =================================================================
-         SECTION 6: PATIENT TESTIMONIALS (4.9/5 Rating Showcase)
+         SECTION 6: PATIENT TESTIMONIALS
     ================================================================== -->
-    <section id="testimonials" class="py-16 lg:py-24 bg-brand-softBg/70">
+    <section id="testimonials" class="py-5 lg:py-7 bg-brand-softBg/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
                         Patient Stories
                     </span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
                         Trusted by <span class="text-brand-blue">5,000+ Happy Families</span>
                     </h2>
                 </div>
@@ -826,24 +847,16 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                
-                <!-- Review 1 -->
-                <div class="bg-white rounded-[24px] p-7 border border-slate-100 shadow-soft">
-                    <div class="flex items-center gap-1 text-amber-400 mb-4">
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
                     </div>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
                         "From the moment we walked into UrjaPlus, the warmth and efficiency stood out. Dr. Sarah Johnson explained every detail of my father's cardiac recovery with genuine compassion."
                     </p>
                     <div class="flex items-center gap-3.5">
-                        <div class="w-11 h-11 rounded-full bg-brand-lightBlue text-brand-blue font-heading font-bold flex items-center justify-center">
-                            RK
-                        </div>
+                        <div class="w-11 h-11 rounded-full bg-brand-lightBlue text-brand-blue font-heading font-bold flex items-center justify-center">RK</div>
                         <div>
                             <h4 class="font-heading font-bold text-sm text-brand-navy">Rohan Kulkarni</h4>
                             <p class="text-xs text-slate-400">Cardiology Patient</p>
@@ -851,22 +864,15 @@
                     </div>
                 </div>
 
-                <!-- Review 2 -->
-                <div class="bg-white rounded-[24px] p-7 border border-slate-100 shadow-soft">
-                    <div class="flex items-center gap-1 text-amber-400 mb-4">
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
                     </div>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
                         "Zero waiting time and spotless modern facilities. My knee replacement rehabilitation with Dr. Marcus Vance had me walking pain-free weeks earlier than I expected!"
                     </p>
                     <div class="flex items-center gap-3.5">
-                        <div class="w-11 h-11 rounded-full bg-brand-lightBlue text-brand-blue font-heading font-bold flex items-center justify-center">
-                            SM
-                        </div>
+                        <div class="w-11 h-11 rounded-full bg-brand-lightBlue text-brand-blue font-heading font-bold flex items-center justify-center">SM</div>
                         <div>
                             <h4 class="font-heading font-bold text-sm text-brand-navy">Sneha Deshmukh</h4>
                             <p class="text-xs text-slate-400">Orthopedics Patient</p>
@@ -874,29 +880,21 @@
                     </div>
                 </div>
 
-                <!-- Review 3 -->
-                <div class="bg-white rounded-[24px] p-7 border border-slate-100 shadow-soft">
-                    <div class="flex items-center gap-1 text-amber-400 mb-4">
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
                     </div>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
                         "The 24/7 emergency response team at UrjaPlus was extraordinary when our son had a high fever late at night. Calm, reassuring, and remarkably thorough."
                     </p>
                     <div class="flex items-center gap-3.5">
-                        <div class="w-11 h-11 rounded-full bg-brand-lightBlue text-brand-blue font-heading font-bold flex items-center justify-center">
-                            AP
-                        </div>
+                        <div class="w-11 h-11 rounded-full bg-brand-lightBlue text-brand-blue font-heading font-bold flex items-center justify-center">AP</div>
                         <div>
                             <h4 class="font-heading font-bold text-sm text-brand-navy">Ananya & Vikram Patil</h4>
                             <p class="text-xs text-slate-400">Pediatrics Care</p>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -904,18 +902,17 @@
     <!-- =================================================================
          SECTION 7: BOOK APPOINTMENT & CONTACT SECTION
     ================================================================== -->
-    <section id="appointment" class="py-16 lg:py-24 bg-white">
+    <section id="appointment" class="py-5 lg:py-7 bg-white">
         <div id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-softBg/80 border border-slate-100 rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-soft">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div class="bg-brand-softBg/80 border border-slate-100 rounded-[32px] p-5 sm:p-8 lg:p-9 shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9">
                     
-                    <!-- Left Column: Clinic Info & Emergency Card -->
-                    <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
-                        <div class="space-y-4">
+                    <div class="lg:col-span-5 space-y-5 flex flex-col justify-between">
+                        <div class="space-y-3">
                             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider">
                                 Easy Scheduling
                             </span>
-                            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
+                            <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
                                 Book Your <span class="text-brand-blue">Appointment</span> Today
                             </h2>
                             <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
@@ -923,7 +920,7 @@
                             </p>
                         </div>
 
-                        <div class="space-y-4">
+                        <div class="space-y-3.5">
                             <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-100">
                                 <div class="w-10 h-10 rounded-xl bg-brand-lightBlue text-brand-blue flex items-center justify-center shrink-0">
                                     <i data-lucide="map-pin" class="w-5 h-5"></i>
@@ -944,8 +941,7 @@
                                 </div>
                             </div>
 
-                            <!-- Emergency Hotline Card -->
-                            <div class="bg-brand-blue text-white p-5 rounded-2xl shadow-card flex items-center gap-4">
+                            <div class="bg-brand-blue text-white p-4 rounded-2xl shadow-card flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shrink-0">
                                     <i data-lucide="phone-call" class="w-5 h-5"></i>
                                 </div>
@@ -959,10 +955,9 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Interactive Appointment Form -->
-                    <div class="lg:col-span-7 bg-white rounded-[24px] p-6 sm:p-8 shadow-soft border border-slate-100">
-                        <form id="main-appointment-form" onsubmit="handleAppointmentSubmit(event)" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="lg:col-span-7 bg-white rounded-[24px] p-5 sm:p-7 shadow-soft border border-slate-100">
+                        <form id="main-appointment-form" onsubmit="handleAppointmentSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Patient Full Name *</label>
                                     <input type="text" id="patient-name" required placeholder="e.g. John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15">
@@ -973,7 +968,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Department *</label>
                                     <select id="form-department" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15">
@@ -997,7 +992,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Preferred Date *</label>
                                     <input type="date" id="form-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15">
@@ -1018,7 +1013,7 @@
                                 <textarea id="form-notes" rows="2" placeholder="Briefly describe your health concern or package preference..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15"></textarea>
                             </div>
 
-                            <button type="submit" class="w-full py-3.5 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/25 transition-all flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                                 <i data-lucide="calendar-check" class="w-4 h-4"></i>
                                 Confirm Appointment
                             </button>
@@ -1031,87 +1026,134 @@
     </section>
 
     <!-- =================================================================
-         SECTION 8: FOOTER
+         SECTION 8: FOOTER (Straight Sharp Corners: rounded-none, Full Width)
     ================================================================== -->
-    <footer class="bg-brand-navy text-slate-300 pt-16 pb-10">
+    <footer class="bg-brand-navy text-slate-300 pt-6 pb-8 rounded-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+
+            <div class="lg:hidden bg-slate-800/70 border border-slate-700/80 rounded-none p-4 mb-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-heading text-xs font-bold text-white">UrjaPlus Pocket Care</p>
+                        <p class="text-[11px] text-slate-400">Fast booking • Instant reports • 24/7 desk</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3 py-1.5 rounded-lg bg-brand-blue text-white text-[11px] font-bold active:scale-95 transition-transform">
+                    Top ↑
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 pb-5 border-b border-slate-800">
                 
-                <!-- Brand Info -->
-                <div class="lg:col-span-4 space-y-4">
-                    <a href="#home" class="inline-block font-heading text-2xl font-extrabold text-white">
-                        Urja<span class="text-brand-blue">Plus</span>
-                    </a>
+                <div class="lg:col-span-4 space-y-3">
+                    <a href="index.html" class="inline-flex items-center gap-2.5 font-heading text-2xl font-extrabold text-white">
+    <img src="images/urjaplus-logo.webp" alt="UrjaPlus Logo" class="w-9 h-9 rounded-xl object-contain bg-white p-1 shrink-0">
+    <span>Urja<span class="text-brand-blue">Plus</span></span>
+</a>
                     <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
                         Excellence in healthcare with compassionate care. Accredited multi-specialty hospital & diagnostic center serving families 24/7.
                     </p>
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="facebook" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#home" aria-label="Twitter" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="twitter" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="instagram" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#home" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="linkedin" class="w-4 h-4"></i>
-                        </a>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="index.html" aria-label="Facebook" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="index.html" aria-label="Twitter" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="index.html" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="index.html" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-blue text-white flex items-center justify-center transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
                     </div>
                 </div>
 
-                <!-- Quick Links -->
-                <div class="lg:col-span-2 space-y-3">
+                <div class="lg:col-span-2 space-y-2.5">
                     <h4 class="font-heading text-white font-bold text-sm uppercase tracking-wider">Quick Links</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
-                        <li><a href="#about" class="hover:text-white transition-colors">About UrjaPlus</a></li>
-                        <li><a href="#doctors" class="hover:text-white transition-colors">Our Specialists</a></li>
-                        <li><a href="#services" class="hover:text-white transition-colors">Health Packages</a></li>
-                        <li><a href="#appointment" class="hover:text-white transition-colors">Book Appointment</a></li>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="about-us.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="doctors.html" class="hover:text-white transition-colors">Our Specialists</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Health Packages</a></li>
+                        <li><a href="appointment.html" class="hover:text-white transition-colors">Book Appointment</a></li>
                     </ul>
                 </div>
 
-                <!-- Departments -->
-                <div class="lg:col-span-3 space-y-3">
+                <div class="lg:col-span-3 space-y-2.5">
                     <h4 class="font-heading text-white font-bold text-sm uppercase tracking-wider">Departments</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="#departments" onclick="selectDeptTab('cardiology')" class="hover:text-white transition-colors">Cardiology & Heart Care</a></li>
-                        <li><a href="#departments" onclick="selectDeptTab('neurology')" class="hover:text-white transition-colors">Neurology & Spine</a></li>
-                        <li><a href="#departments" onclick="selectDeptTab('orthopedics')" class="hover:text-white transition-colors">Orthopedics & Joint Care</a></li>
-                        <li><a href="#departments" onclick="selectDeptTab('pediatrics')" class="hover:text-white transition-colors">Pediatrics & Neonatology</a></li>
-                        <li><a href="#departments" onclick="selectDeptTab('emergency')" class="hover:text-white transition-colors">24/7 Trauma & Emergency</a></li>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="cardiology.html" class="hover:text-white transition-colors">Cardiology & Heart Care</a></li>
+                        <li><a href="neurology.html" class="hover:text-white transition-colors">Neurology & Spine</a></li>
+                        <li><a href="orthopedics.html" class="hover:text-white transition-colors">Orthopedics & Joint Care</a></li>
+                        <li><a href="pediatrics.html" class="hover:text-white transition-colors">Pediatrics & Neonatology</a></li>
+                        <li><a href="emergency.html" class="hover:text-white transition-colors">24/7 Trauma & Emergency</a></li>
                     </ul>
                 </div>
 
-                <!-- Health Newsletter -->
-                <div class="lg:col-span-3 space-y-3">
+                <div class="lg:col-span-3 space-y-2.5">
                     <h4 class="font-heading text-white font-bold text-sm uppercase tracking-wider">Wellness Newsletter</h4>
                     <p class="text-sm text-slate-400">Subscribe for monthly health tips and preventive screening alerts.</p>
                     <form onsubmit="handleNewsletterSubmit(event)" class="flex items-center gap-2 pt-1">
                         <input type="email" required placeholder="Your email address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-brand-blue">
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shrink-0 transition-colors">
-                            Join
-                        </button>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shrink-0 transition-colors">Join</button>
                     </form>
                 </div>
 
             </div>
 
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
                 <p>&copy; 2026 UrjaPlus Healthcare Network. All rights reserved.</p>
                 <div class="flex items-center gap-6">
-                    <a href="#home" class="hover:text-slate-300">Privacy Policy</a>
-                    <a href="#home" class="hover:text-slate-300">Patient Rights</a>
-                    <a href="#home" class="hover:text-slate-300">Terms of Care</a>
+                    <a href="privacy-policy.html" class="hover:text-slate-300">Privacy Policy</a>
+                    <a href="patient-rights.html" class="hover:text-slate-300">Patient Rights</a>
+                    <a href="terms.html" class="hover:text-slate-300">Terms of Care</a>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- =================================================================
-         MODAL 1: WATCH OUR STORY (Interactive Modal)
+         SHARP EDGE-TO-EDGE MOBILE APP BOTTOM NAVIGATION BAR
+    ================================================================== -->
+    <nav id="mobile-bottom-nav" aria-label="Mobile App Navigation" class="fixed bottom-0 inset-x-0 w-full z-40 lg:hidden bg-white border-t border-slate-200 rounded-none shadow-appDock safe-bottom">
+        <div class="grid grid-cols-5 items-center px-2 pt-1.5 pb-1 text-[10px] font-medium text-slate-500">
+            
+            <a href="index.html" data-nav-target="home" class="bottom-nav-item active flex flex-col items-center justify-center gap-0.5 py-1 active:scale-90 transition-all">
+                <span class="nav-icon-wrap w-9 h-7 rounded-full flex items-center justify-center transition-all">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                </span>
+                <span data-i18n="nav_home">Home</span>
+            </a>
+
+            <a href="departments.html" data-nav-target="departments" class="bottom-nav-item flex flex-col items-center justify-center gap-0.5 py-1 active:scale-90 transition-all">
+                <span class="nav-icon-wrap w-9 h-7 rounded-full flex items-center justify-center transition-all">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                </span>
+                <span data-i18n="nav_departments">Departments</span>
+            </a>
+
+            <a href="appointment.html" aria-label="Book Appointment" class="flex flex-col items-center justify-center -mt-6 active:scale-90 transition-transform group">
+                <span class="w-14 h-14 rounded-full bg-gradient-to-br from-brand-blue to-brand-darkBlue text-white shadow-lg shadow-brand-blue/40 flex items-center justify-center ring-4 ring-white group-hover:shadow-brand-blue/60 transition-all">
+                    <i data-lucide="calendar-plus" class="w-6 h-6"></i>
+                </span>
+                <span class="text-[10px] font-bold text-brand-blue mt-1">Book</span>
+            </a>
+
+            <a href="doctors.html" data-nav-target="doctors" class="bottom-nav-item flex flex-col items-center justify-center gap-0.5 py-1 active:scale-90 transition-all">
+                <span class="nav-icon-wrap w-9 h-7 rounded-full flex items-center justify-center transition-all">
+                    <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                </span>
+                <span data-i18n="nav_doctors">Doctors</span>
+            </a>
+
+            <a href="tel:+15559112468" class="bottom-nav-item flex flex-col items-center justify-center gap-0.5 py-1 text-rose-600 active:scale-90 transition-all">
+                <span class="nav-icon-wrap w-9 h-7 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center transition-all">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </span>
+                <span class="font-semibold">Call</span>
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- =================================================================
+         MODAL 1: WATCH OUR STORY
     ================================================================== -->
     <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-navy/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-[28px] max-w-2xl w-full overflow-hidden shadow-2xl animate-fadeIn">
@@ -1120,18 +1162,13 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
                     <h3 class="font-heading font-bold text-brand-navy">Inside UrjaPlus: Our Story of Care</h3>
                 </div>
-                <button onclick="closeStoryModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeStoryModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="p-6 space-y-5">
                 <div class="relative rounded-2xl overflow-hidden bg-brand-navy aspect-video flex items-center justify-center">
-                    <img 
-                        src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" 
-                        alt="UrjaPlus Hospital Tour"
-                        onerror="this.src='https://placehold.co/800x450/0F172A/FFFFFF?text=UrjaPlus+Virtual+Tour'"
-                        class="w-full h-full object-cover opacity-65"
-                    />
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="UrjaPlus Hospital Tour" onerror="this.src='https://placehold.co/800x450/0F172A/FFFFFF?text=UrjaPlus+Virtual+Tour'" class="w-full h-full object-cover opacity-65" />
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white">
                         <div class="w-16 h-16 rounded-full bg-brand-blue text-white flex items-center justify-center shadow-xl mb-3 animate-pulse">
                             <i data-lucide="heart-pulse" class="w-8 h-8"></i>
@@ -1143,21 +1180,17 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <div class="text-xs text-slate-500">
-                        Accredited Multi-Specialty Care • 4.9/5 Patient Rating
-                    </div>
-                    <button onclick="closeStoryModal(); openBookingModal();" class="px-6 py-2.5 rounded-full bg-brand-blue text-white text-xs sm:text-sm font-semibold hover:bg-brand-darkBlue transition-colors">
-                        Schedule a Visit
-                    </button>
+                    <div class="text-xs text-slate-500">Accredited Multi-Specialty Care • 4.9/5 Patient Rating</div>
+                    <a href="appointment.html" class="px-6 py-2.5 rounded-full bg-brand-blue text-white text-xs sm:text-sm font-semibold hover:bg-brand-darkBlue transition-colors">Schedule a Visit</a>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- =================================================================
-         TOAST NOTIFICATION BANNER (Replaces alert() cleanly)
+         TOAST NOTIFICATION BANNER
     ================================================================== -->
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-brand-navy text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 items-center gap-3.5 transition-all">
+    <div id="toast-notification" class="fixed bottom-24 lg:bottom-5 right-4 left-4 sm:left-auto z-50 hidden max-w-sm ml-auto bg-brand-navy text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 items-center gap-3.5 transition-all">
         <div class="w-9 h-9 rounded-full bg-brand-blue flex items-center justify-center shrink-0">
             <i data-lucide="check" class="w-5 h-5 text-white"></i>
         </div>
@@ -1168,39 +1201,293 @@
     </div>
 
     <!-- =================================================================
-         JAVASCRIPT LOGIC & INTERACTIVITY
+         JAVASCRIPT LOGIC, PERSISTENT LANGUAGE SWITCHER & AUTO-TRANSLATION
     ================================================================== -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Set default minimum date for appointment picker to today
+        const LANG_STORAGE_KEY = 'urjaplus_selected_lang';
+
+        const translations = {
+            en: {
+                nav_home: 'Home',
+                nav_about: 'About Us',
+                nav_articles: 'Articles',
+                nav_gallery: 'Media Gallery',
+                nav_contact: 'Contact Us',
+                nav_legal: 'Legal & Policies',
+                nav_tools: 'Analytical Tools',
+                strip_video: 'Video Consult',
+                strip_lab: 'Lab Checkup',
+                strip_specialties: 'Specialties',
+                lang_label: 'Language:',
+                badge_accredited: 'Accredited',
+                badge_emergency: '24/7 Emergency',
+                badge_rating: '4.9/5 Rating',
+                metric_exp: 'Years Experience',
+                metric_patients: 'Patients Treated',
+                metric_experts: 'Medical Experts',
+                cta_book: 'Book Appointment',
+                cta_story: 'Watch Our Story',
+                hotline_label: 'Emergency Hotline',
+                float_next: 'Next Available',
+                float_reviews: '1,234 Reviews'
+            },
+            mr: {
+                nav_home: 'Home',
+                nav_about: 'About Us',
+                nav_articles: 'Articles',
+                nav_gallery: 'Media Gallery',
+                nav_contact: 'Contact Us',
+                nav_legal: 'Legal & Policies',
+                nav_tools: 'Analytical Tools',
+                strip_video: 'Video Consult',
+                strip_lab: 'Lab Checkup',
+                strip_specialties: 'Specialties',
+                lang_label: 'Language:',
+                badge_accredited: 'Accredited',
+                badge_emergency: '24/7 Emergency',
+                badge_rating: '4.9/5 Rating',
+                metric_exp: 'Years Experience',
+                metric_patients: 'Patients Treated',
+                metric_experts: 'Medical Experts',
+                cta_book: 'Book Appointment',
+                cta_story: 'Watch Our Story',
+                hotline_label: 'Emergency Hotline',
+                float_next: 'Next Available',
+                float_reviews: '1,234 Reviews'
+            }
+        };
+
+        const autoMarathiPhrases = {
+            'Advanced Diagnostics': 'अत्याधुनिक निदान सुविधा',
+            'Expert Specialists': 'तज्ज्ञ डॉक्टर',
+            'Modern Facilities': 'आधुनिक सुविधा',
+            'Digital Health Records': 'डिजिटल आरोग्य नोंदी',
+            'About UrjaPlus': 'उर्जाप्लस बद्दल',
+            'Meet Our Specialists': 'आमच्या तज्ज्ञ डॉक्टरांना भेटा',
+            'Explore All Departments': 'सर्व विभाग पहा',
+            'Centers of Excellence': 'उत्कृष्टता केंद्रे',
+            'Specialized': 'विशेष',
+            'Medical Departments': 'वैद्यकीय विभाग',
+            'Featured Services &': 'प्रमुख सेवा आणि',
+            'Health Packages': 'आरोग्य पॅकेजेस',
+            'Our Medical Team': 'आमची वैद्यकीय टीम',
+            'Meet Our': 'भेटा आमच्या',
+            'Dedicated Specialists': 'समर्पित तज्ज्ञांना',
+            'Patient Stories': 'रुग्णांचे अनुभव',
+            'Trusted by': 'विश्वास असलेले',
+            '5,000+ Happy Families': '५,०००+ समाधानी कुटुंबे',
+            'Easy Scheduling': 'सोपे नियोजन',
+            'Book Your': 'आजच तुमची',
+            'Appointment': 'अपॉइंटमेंट',
+            'Today': 'बुक करा',
+            'Confirm Appointment': 'अपॉइंटमेंट निश्चित करा',
+            'Quick Links': 'त्वरित लिंक्स',
+            'Departments': 'विभाग',
+            'Wellness Newsletter': 'आरोग्य वृत्तपत्र',
+            'Available Today': 'आज उपलब्ध',
+            'Book Visit': 'भेट बुक करा',
+            'Book This Package': 'हे पॅकेज बुक करा',
+            'Book Priority Screening': 'प्राधान्य तपासणी बुक करा',
+            'Schedule Online Visit': 'ऑनलाइन भेट निश्चित करा'
+        };
+
+        function cacheOriginalTexts() {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    const parentTag = node.parentElement ? node.parentElement.tagName : '';
+                    if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(parentTag)) return NodeFilter.FILTER_REJECT;
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+            let currentNode;
+            while ((currentNode = walker.nextNode())) {
+                if (!currentNode._origText) {
+                    currentNode._origText = currentNode.nodeValue;
+                }
+            }
+        }
+
+        function applyAutoTranslation(lang) {
+            cacheOriginalTexts();
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    const parentTag = node.parentElement ? node.parentElement.tagName : '';
+                    if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(parentTag)) return NodeFilter.FILTER_REJECT;
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+
+            let currentNode;
+            while ((currentNode = walker.nextNode())) {
+                if (lang === 'mr') {
+                    const trimmed = (currentNode._origText || currentNode.nodeValue).trim();
+                    if (autoMarathiPhrases[trimmed]) {
+                        currentNode.nodeValue = currentNode.nodeValue.replace(trimmed, autoMarathiPhrases[trimmed]);
+                    }
+                } else if (currentNode._origText) {
+                    currentNode.nodeValue = currentNode._origText;
+                }
+            }
+        }
+
+        function updateHeroTexts(lang) {
+            const headline = document.getElementById('hero-headline');
+            const subtext = document.getElementById('hero-subtext');
+            const badge = document.getElementById('active-lang-badge');
+            const hint = document.getElementById('lang-sync-hint');
+
+            if (badge) {
+                badge.textContent = lang === 'mr' ? 'मराठी' : 'English';
+            }
+            if (hint) {
+                hint.textContent = lang === 'mr'
+                    ? 'या साईटवरून उघडणाऱ्या सर्व पेजेसवर आपोआप लागू होते'
+                    : 'Auto-applies across all pages opened from this site';
+            }
+
+            if (!headline || !subtext) return;
+
+            if (lang === 'mr') {
+                headline.innerHTML = `
+                    करुणामय सेवेसह <br>
+                    <span class="relative inline-block text-brand-blue">
+                        आरोग्यसेवेत
+                        <span class="absolute left-0 -bottom-1 w-full h-[3.5px] bg-brand-blue rounded-full"></span>
+                    </span>
+                    <br>
+                    उत्कृष्टता
+                `;
+                subtext.textContent = 'उर्जाप्लस मध्ये आम्ही जागतिक दर्जाच्या वैद्यकीय नवोपक्रमाची आणि वैयक्तिक आपुलकीच्या सेवेची सांगड घालतो. आमच्या प्रमाणित तज्ज्ञ डॉक्टरांची टीम तुमच्या कुटुंबाच्या उत्तम आरोग्यासाठी कटिबद्ध आहे.';
+            } else {
+                headline.innerHTML = `
+                    Excellence in <br>
+                    <span class="relative inline-block text-brand-blue">
+                        Healthcare
+                        <span class="absolute left-0 -bottom-1 w-full h-[3.5px] bg-brand-blue rounded-full"></span>
+                    </span>
+                    With <br>
+                    Compassionate Care
+                `;
+                subtext.textContent = "At UrjaPlus, we combine world-class medical innovation with deeply personalized human care. Our multidisciplinary team of board-certified specialists is dedicated to your family's lifelong health and recovery.";
+            }
+        }
+
+        function updateLanguageButtons(lang) {
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnMr = document.getElementById('btn-lang-mr');
+            if (!btnEn || !btnMr) return;
+
+            if (lang === 'mr') {
+                btnMr.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-brand-blue text-white shadow-sm';
+                btnEn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-white text-brand-navy hover:bg-brand-lightBlue hover:text-brand-blue border border-slate-200/80 shadow-2xs';
+            } else {
+                btnEn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-brand-blue text-white shadow-sm';
+                btnMr.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-white text-brand-navy hover:bg-brand-lightBlue hover:text-brand-blue border border-slate-200/80 shadow-2xs';
+            }
+        }
+
+        function syncInternalLinksWithLanguage(lang) {
+            document.querySelectorAll('a[href$=".html"]').forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('http') || href.startsWith('#')) return;
+                const cleanUrl = href.split('?')[0];
+                link.setAttribute('href', `${cleanUrl}?lang=${lang}`);
+            });
+        }
+
+        function setSiteLanguage(lang, showNotification = true) {
+            const validLang = lang === 'mr' ? 'mr' : 'en';
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, validLang);
+            } catch (e) {}
+
+            document.documentElement.lang = validLang === 'mr' ? 'mr' : 'en';
+            updateLanguageButtons(validLang);
+            syncInternalLinksWithLanguage(validLang);
+
+            const dict = translations[validLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            updateHeroTexts(validLang);
+            applyAutoTranslation(validLang);
+
+            if (typeof selectDeptTab === 'function') {
+                const activeDept = document.querySelector('.dept-tab.active')?.dataset.dept || 'cardiology';
+                selectDeptTab(activeDept);
+            }
+
+            if (showNotification) {
+                showToast(
+                    validLang === 'mr' ? 'भाषा बदलली: मराठी' : 'Language Switched: English',
+                    validLang === 'mr'
+                        ? 'संपूर्ण वेबसाईट व उघडणारी इतर पेजेस मराठी भाषेत दिसतील.'
+                        : 'The entire website and all opened pages will appear in English.'
+                );
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlLang = urlParams.get('lang');
+            let savedLang = 'en';
+            try {
+                savedLang = urlLang || localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+            } catch (e) {
+                savedLang = urlLang || 'en';
+            }
+
             const dateInput = document.getElementById('form-date');
             if (dateInput) {
                 const today = new Date().toISOString().split('T')[0];
                 dateInput.min = today;
                 dateInput.value = today;
             }
-            // Render initial department tab (Cardiology)
-            selectDeptTab('cardiology');
+
+            setSiteLanguage(savedLang, false);
         });
 
-        // Mobile Navigation Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+        function openMobileDrawer() {
+            mobileDrawer.classList.remove('translate-x-full');
+            mobileDrawerBackdrop.classList.remove('opacity-0', 'invisible');
+            mobileDrawerBackdrop.classList.add('opacity-100', 'visible');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileDrawer() {
+            mobileDrawer.classList.add('translate-x-full');
+            mobileDrawerBackdrop.classList.remove('opacity-100', 'visible');
+            mobileDrawerBackdrop.classList.add('opacity-0', 'invisible');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isClosed = mobileDrawer.classList.contains('translate-x-full');
+            if (isClosed) openMobileDrawer();
+            else closeMobileDrawer();
         });
 
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileDrawer();
+                closeStoryModal();
+            }
         });
 
-        // Custom Toast Notification Helper (Never uses alert())
         function showToast(title, message) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-title').textContent = title;
@@ -1215,65 +1502,29 @@
             }, 4500);
         }
 
-        // Copy Emergency Hotline to Clipboard
         function copyHotline() {
             const phone = "+1 (555) 911-2468";
-            const tempInput = document.createElement('input');
-            tempInput.value = phone;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(phone).catch(() => {});
+            }
             showToast('Hotline Copied', `${phone} copied to your clipboard.`);
         }
 
-        // Smooth Scroll & Pre-fill Appointment Form
-        function openBookingModal(packageOrNote = '') {
-            const apptSection = document.getElementById('appointment');
-            if (packageOrNote) {
-                const notesField = document.getElementById('form-notes');
-                notesField.value = `Interested in: ${packageOrNote}`;
-            }
-            apptSection.scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-                document.getElementById('patient-name').focus();
-            }, 600);
-        }
-
-        // Book directly with a specific Doctor from Specialist Cards
-        function bookWithDoctor(doctorName, department) {
-            const deptSelect = document.getElementById('form-department');
-            const docSelect = document.getElementById('form-doctor');
-            
-            if (deptSelect) deptSelect.value = department;
-            if (docSelect) docSelect.value = doctorName;
-            
-            openBookingModal();
-            showToast('Specialist Selected', `Pre-selected ${doctorName} (${department}).`);
-        }
-
-        // Handle Appointment Form Submission
         function handleAppointmentSubmit(event) {
             event.preventDefault();
             const name = document.getElementById('patient-name').value;
             const doctor = document.getElementById('form-doctor').value;
             const time = document.getElementById('form-time').value;
-            
-            showToast(
-                'Appointment Confirmed!',
-                `Thank you ${name}. Your visit with ${doctor} (${time}) is booked.`
-            );
+            showToast('Appointment Confirmed!', `Thank you ${name}. Your visit with ${doctor} (${time}) is booked.`);
             event.target.reset();
         }
 
-        // Handle Newsletter Form Submission
         function handleNewsletterSubmit(event) {
             event.preventDefault();
             showToast('Subscribed to UrjaPlus', 'You will receive monthly wellness updates in your inbox.');
             event.target.reset();
         }
 
-        // Story Modal Controls
         function openStoryModal() {
             const modal = document.getElementById('story-modal');
             modal.classList.remove('hidden');
@@ -1285,7 +1536,6 @@
             modal.classList.remove('flex');
         }
 
-        // Interactive Departments Data & Renderer
         const departmentsData = {
             cardiology: {
                 title: 'Cardiology & Vascular Institute',
@@ -1338,12 +1588,11 @@
         };
 
         function selectDeptTab(deptKey) {
-            // Update active button styles
             document.querySelectorAll('.dept-tab').forEach(btn => {
                 if (btn.dataset.dept === deptKey) {
-                    btn.className = 'dept-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-blue text-white shadow-md shadow-brand-blue/20';
+                    btn.className = 'dept-tab active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-blue text-white shadow-md shadow-brand-blue/20';
                 } else {
-                    btn.className = 'dept-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue';
+                    btn.className = 'dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue';
                 }
             });
 
@@ -1353,13 +1602,10 @@
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-5">
-                        <span class="inline-block px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">
-                            UrjaPlus Department
-                        </span>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">UrjaPlus Department</span>
                         <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy">${data.title}</h3>
                         <p class="text-brand-blue font-medium text-sm sm:text-base">${data.subtitle}</p>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${data.description}</p>
-                        
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                             ${data.highlights.map(item => `
                                 <div class="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-xl border border-slate-100">
@@ -1368,14 +1614,9 @@
                                 </div>
                             `).join('')}
                         </div>
-
                         <div class="pt-3 flex flex-wrap items-center gap-4">
-                            <button onclick="bookWithDoctor('${data.leadDoctor}', '${deptKey.charAt(0).toUpperCase() + deptKey.slice(1)}')" class="px-6 py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-md transition-colors">
-                                Consult ${data.leadDoctor}
-                            </button>
-                            <a href="tel:+15559112468" class="text-sm font-semibold text-slate-600 hover:text-brand-blue">
-                                Call Desk: +1 (555) 911-2468
-                            </a>
+                            <a href="appointment.html" class="px-6 py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-md active:scale-95 transition-all">Consult ${data.leadDoctor}</a>
+                            <a href="tel:+15559112468" class="text-sm font-semibold text-slate-600 hover:text-brand-blue">Call Desk: +1 (555) 911-2468</a>
                         </div>
                     </div>
                     <div class="lg:col-span-5">
@@ -1385,9 +1626,14 @@
                     </div>
                 </div>
             `;
+            let currentLang = 'en';
+            try {
+                currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+            } catch (e) {}
+            if (currentLang === 'mr') applyAutoTranslation('mr');
+            syncInternalLinksWithLanguage(currentLang);
         }
 
-        // Animated Number Counter on Scroll
         const counters = document.querySelectorAll('.counter');
         let countersStarted = false;
 
@@ -1416,7 +1662,7 @@
                 countersStarted = true;
                 animateCounters();
             }
-        }, { once: true });
+        }, { passive: true });
     </script>
 </body>
 </html>
