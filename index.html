@@ -132,16 +132,16 @@
                 
                 <!-- Brand Logo: Website Icon + UrjaPlus -->
                 <div class="flex items-center gap-2.5">
-<a href="index.html" class="flex items-center gap-2.5 group active:scale-95 transition-transform">
-    <img 
-        src="images/urjaplus-logo.webp" 
-        alt="UrjaPlus Logo" 
-        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain shrink-0"
-    />
-    <span class="font-heading text-2xl sm:text-[26px] font-extrabold tracking-tight text-brand-navy">
-        Urja<span class="text-brand-blue">Plus</span>
-    </span>
-</a>
+                    <a href="index.html" class="flex items-center gap-2.5 group active:scale-95 transition-transform">
+                        <img 
+                            src="images/urjaplus-logo.webp" 
+                            alt="UrjaPlus Logo" 
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain shrink-0"
+                        />
+                        <span class="font-heading text-2xl sm:text-[26px] font-extrabold tracking-tight text-brand-navy">
+                            Urja<span class="text-brand-blue">Plus</span>
+                        </span>
+                    </a>
                     <span class="lg:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[10px] font-bold tracking-wide">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
                         24/7 APP
@@ -150,18 +150,18 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center space-x-7 text-[15px] font-medium text-slate-600">
-                    <a href="index.html" data-i18n="nav_home" class="nav-link relative py-2 text-brand-blue font-semibold">
+                    <a href="index.html" class="nav-link relative py-2 text-brand-blue font-semibold">
                         Home
                         <span class="absolute bottom-0 left-0 w-full h-[2.5px] bg-brand-blue rounded-full"></span>
                     </a>
-                    <a href="about-us.html" data-i18n="nav_about" class="nav-link hover:text-brand-blue transition-colors py-2">About Us</a>
-					<a href="articles.html" data-i18n="nav_articles" class="nav-link hover:text-brand-blue transition-colors py-2">Articles</a>
-                    <a href="media-gallery.html" data-i18n="nav_gallery" class="nav-link hover:text-brand-blue transition-colors py-2">Media Gallery</a>
-                    <a href="contact-us.html" data-i18n="nav_contact" class="nav-link hover:text-brand-blue transition-colors py-2">Contact Us</a>
+                    <a href="about-us.html" class="nav-link hover:text-brand-blue transition-colors py-2">About Us</a>
+                    <a href="articles.html" class="nav-link hover:text-brand-blue transition-colors py-2">Articles</a>
+                    <a href="media-gallery.html" class="nav-link hover:text-brand-blue transition-colors py-2">Media Gallery</a>
+                    <a href="contact-us.html" class="nav-link hover:text-brand-blue transition-colors py-2">Contact Us</a>
                     
                     <div class="relative group">
-                        <button class="flex items-center gap-1 hover:text-brand-blue transition-colors py-2 focus:outline-none">
-                            <span data-i18n="nav_legal">Legal & Policies</span>
+                        <button type="button" class="flex items-center gap-1 hover:text-brand-blue transition-colors py-2 focus:outline-none">
+                            <span>Legal & Policies</span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
                         </button>
                         <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-float border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
@@ -172,7 +172,7 @@
                         </div>
                     </div>
 
-                    <a href="analytical-tools.html" data-i18n="nav_tools" class="nav-link hover:text-brand-blue transition-colors py-2">Analytical Tools</a>
+                    <a href="analytical-tools.html" class="nav-link hover:text-brand-blue transition-colors py-2">Analytical Tools</a>
                 </nav>
 
                 <!-- Mobile Quick Action + Hamburger Button -->
@@ -180,7 +180,7 @@
                     <a href="tel:+15559112468" aria-label="Emergency Call" class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center active:scale-90 transition-transform">
                         <i data-lucide="phone-call" class="w-4 h-4"></i>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="Open App Menu" aria-expanded="false" class="w-10 h-10 rounded-xl bg-brand-lightBlue/80 hover:bg-brand-blue text-brand-blue hover:text-white flex items-center justify-center active:scale-90 transition-all shadow-sm">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open App Menu" aria-expanded="false" class="w-10 h-10 rounded-xl bg-brand-lightBlue/80 hover:bg-brand-blue text-brand-blue hover:text-white flex items-center justify-center active:scale-90 transition-all shadow-sm">
                         <i id="hamburger-icon" data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -197,29 +197,17 @@
         <div class="p-5 overflow-y-auto space-y-5">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2.5">
-    <img src="images/urjaplus-logo.webp" alt="UrjaPlus Logo" class="w-9 h-9 rounded-xl object-contain shrink-0">
-    <div>
-        <span class="font-heading text-lg font-extrabold text-brand-navy block leading-none">
-            Urja<span class="text-brand-blue">Plus</span>
-        </span>
-        <span class="text-[11px] text-slate-400 font-medium">Mobile Care Navigator</span>
-    </div>
-</div>
-                <button onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-90 transition-transform">
+                    <img src="images/urjaplus-logo.webp" alt="UrjaPlus Logo" class="w-9 h-9 rounded-xl object-contain shrink-0">
+                    <div>
+                        <span class="font-heading text-lg font-extrabold text-brand-navy block leading-none">
+                            Urja<span class="text-brand-blue">Plus</span>
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-medium">Mobile Care Navigator</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-90 transition-transform">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
-            </div>
-
-            <!-- Drawer Language Switcher -->
-            <div class="bg-brand-softBg border border-brand-blue/15 rounded-2xl p-3 flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-brand-navy flex items-center gap-1.5">
-                    <i data-lucide="languages" class="w-4 h-4 text-brand-blue"></i>
-                    <span data-i18n="lang_label">Language:</span>
-                </span>
-                <div class="inline-flex items-center gap-1.5">
-                    <button type="button" onclick="setSiteLanguage('mr')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-navy border border-slate-200 active:scale-95 transition-all">मराठी</button>
-                    <button type="button" onclick="setSiteLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-blue text-white active:scale-95 transition-all">English</button>
-                </div>
             </div>
 
             <div class="bg-gradient-to-br from-brand-blue to-brand-darkBlue text-white rounded-2xl p-4 shadow-card">
@@ -232,7 +220,7 @@
                 </div>
                 <p class="font-heading text-base font-extrabold">Next Slot: Today 2:30 PM</p>
                 <p class="text-xs text-blue-100 mt-0.5">Dr. Sarah Johnson • Cardiology</p>
-                <a href="appointment.html" class="mt-3 w-full py-2.5 rounded-xl bg-white text-brand-blue font-bold text-xs shadow-sm active:scale-95 transition-transform flex items-center justify-center gap-1.5">
+                <a href="download.html" class="mt-3 w-full py-2.5 rounded-xl bg-white text-brand-blue font-bold text-xs shadow-sm active:scale-95 transition-transform flex items-center justify-center gap-1.5">
                     <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                     Instant Appointment Booking
                 </a>
@@ -241,23 +229,23 @@
             <div class="space-y-1">
                 <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Explore Pages</p>
                 <a href="index.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-lightBlue/70 text-brand-blue font-semibold text-sm active:scale-[0.98] transition-all">
-                    <span class="flex items-center gap-3"><i data-lucide="home" class="w-4 h-4"></i> <span data-i18n="nav_home">Home</span></span>
+                    <span class="flex items-center gap-3"><i data-lucide="home" class="w-4 h-4"></i> <span>Home</span></span>
                     <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
                 </a>
                 <a href="about-us.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
-                    <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_about">About Us</span></span>
+                    <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4 text-brand-blue"></i> <span>About Us</span></span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
                 </a>
                 <a href="departments.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
-                    <span class="flex items-center gap-3"><i data-lucide="layers" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_departments">Departments</span></span>
+                    <span class="flex items-center gap-3"><i data-lucide="layers" class="w-4 h-4 text-brand-blue"></i> <span>Departments</span></span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
                 </a>
                 <a href="services.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
-                    <span class="flex items-center gap-3"><i data-lucide="activity" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_services">Services</span></span>
+                    <span class="flex items-center gap-3"><i data-lucide="activity" class="w-4 h-4 text-brand-blue"></i> <span>Services</span></span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
                 </a>
                 <a href="doctors.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
-                    <span class="flex items-center gap-3"><i data-lucide="stethoscope" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_doctors">Doctors</span></span>
+                    <span class="flex items-center gap-3"><i data-lucide="stethoscope" class="w-4 h-4 text-brand-blue"></i> <span>Doctors</span></span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
                 </a>
                 <a href="testimonials.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
@@ -265,7 +253,7 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
                 </a>
                 <a href="contact.html" class="drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-brand-softBg hover:text-brand-blue font-medium text-sm active:scale-[0.98] transition-all">
-                    <span class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-blue"></i> <span data-i18n="nav_contact">Contact</span></span>
+                    <span class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-blue"></i> <span>Contact</span></span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
                 </a>
             </div>
@@ -288,7 +276,7 @@
     </aside>
 
     <!-- =================================================================
-         HERO SECTION (Full-Size Attractive Marathi/English Switch Strip)
+         HERO SECTION
     ================================================================== -->
     <section id="home" class="relative hero-bg-pattern pt-3 pb-5 lg:pt-6 lg:pb-7 overflow-hidden">
         
@@ -310,109 +298,82 @@
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
                             <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            <span data-i18n="badge_accredited">Accredited</span>
+                            <span>Technical Insights</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
                             <i data-lucide="clock" class="w-4 h-4"></i>
-                            <span data-i18n="badge_emergency">24/7 Emergency</span>
+                            <span>Smart Solutions</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs sm:text-[13px] font-semibold">
                             <i data-lucide="star" class="w-4 h-4 fill-brand-blue text-brand-blue"></i>
-                            <span data-i18n="badge_rating">4.9/5 Rating</span>
+                            <span>Expert Guidance</span>
                         </span>
                     </div>
 
-                    <!-- Quick Action Strip (Unreduced Size) -->
+                    <!-- Quick Action Strip -->
                     <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5">
                         <a href="services.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 text-brand-navy text-xs sm:text-sm font-semibold shadow-2xs active:scale-95 transition-transform">
                             <i data-lucide="video" class="w-4 h-4 text-brand-blue"></i>
-                            <span data-i18n="strip_video">Video Consult</span>
+                            <span>Slide Gallery</span>
                         </a>
                         <a href="health-plans.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 text-brand-navy text-xs sm:text-sm font-semibold shadow-2xs active:scale-95 transition-transform">
-                            <i data-lucide="flask-conical" class="w-4 h-4 text-brand-blue"></i>
-                            <span data-i18n="strip_lab">Lab Checkup</span>
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-brand-blue"></i>
+                            <span>Power Facts</span>
                         </a>
                         <a href="departments.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-slate-200/90 text-brand-navy text-xs sm:text-sm font-semibold shadow-2xs active:scale-95 transition-transform">
                             <i data-lucide="sparkles" class="w-4 h-4 text-brand-blue"></i>
-                            <span data-i18n="strip_specialties">Specialties</span>
+                            <span>WorkForce Pro</span>
                         </a>
-                    </div>
-
-                    <!-- Full-Size Attractive Marathi / English Language Switch Strip -->
-                    <div id="language-switch-strip" class="w-full rounded-2xl bg-gradient-to-r from-brand-blue/10 via-brand-lightBlue to-sky-100/90 border border-brand-blue/25 p-3 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-soft">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shadow-md shadow-brand-blue/25 shrink-0">
-                                <i data-lucide="languages" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <p class="font-heading text-xs sm:text-sm font-extrabold text-brand-navy leading-tight">
-                                    <span data-i18n="lang_label">Language:</span>
-                                    <span id="active-lang-badge" class="ml-1 px-2 py-0.5 rounded-full bg-white text-brand-blue text-[11px] font-bold border border-brand-blue/20">English</span>
-                                </p>
-                                <p id="lang-sync-hint" class="text-[11px] sm:text-xs text-slate-600 font-medium mt-0.5">
-                                    Auto-applies across all pages opened from this site
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <button type="button" id="btn-lang-mr" onclick="setSiteLanguage('mr')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-white text-brand-navy hover:bg-brand-lightBlue hover:text-brand-blue border border-slate-200/80 shadow-2xs">
-                                मराठी
-                            </button>
-                            <button type="button" id="btn-lang-en" onclick="setSiteLanguage('en')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-brand-blue text-white shadow-sm">
-                                English
-                            </button>
-                        </div>
                     </div>
 
                     <!-- Main Headline -->
                     <h1 id="hero-headline" class="font-heading text-3xl sm:text-5xl xl:text-[54px] font-extrabold text-brand-navy leading-[1.15] tracking-tight">
-                        Excellence in <br>
+                        Smart Energy Solutions <br>
                         <span class="relative inline-block text-brand-blue">
-                            Healthcare
+                            Designed
                             <span class="absolute left-0 -bottom-1 w-full h-[3.5px] bg-brand-blue rounded-full"></span>
                         </span>
-                        With <br>
-                        Compassionate Care
+                        For <br>
+                        Modern Everyday Life.
                     </h1>
 
                     <!-- Subtext Paragraph -->
                     <p id="hero-subtext" class="text-slate-500 text-sm sm:text-[17px] leading-relaxed max-w-xl">
-                        At UrjaPlus, we combine world-class medical innovation with deeply personalized human care. Our multidisciplinary team of board-certified specialists is dedicated to your family's lifelong health and recovery.
+                        वीज क्षेत्रातील सर्वसमावेशक माहिती, ग्राहकांचे हक्क, ऑनलाइन प्रक्रियांचे मार्गदर्शन, उपयुक्त टूल्स आणि तांत्रिक सुविधांचा हा एक परिपूर्ण संगम. ग्राहक, कर्मचारी आणि तंत्रज्ञानप्रेमींसाठी अधिक सक्षम, माहितीपूर्ण आणि स्मार्ट अनुभव देणारे <strong>UrjaPlus</strong>.
                     </p>
 
                     <!-- Three Key Metric Counters -->
                     <div class="grid grid-cols-3 gap-3 sm:gap-8 pt-0.5 max-w-md bg-white/70 lg:bg-transparent p-3 lg:p-0 rounded-2xl border border-slate-100 lg:border-0">
                         <div>
                             <div class="font-heading text-2xl sm:text-[32px] font-extrabold text-brand-blue leading-none">
-                                <span class="counter" data-target="15">15</span>+
+                                <span class="counter" data-target="100">100</span>+
                             </div>
-                            <p data-i18n="metric_exp" class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Years Experience</p>
+                            <p class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Application Formats</p>
                         </div>
                         <div>
                             <div class="font-heading text-2xl sm:text-[32px] font-extrabold text-brand-blue leading-none">
-                                <span class="counter" data-target="5000">5000</span>+
+                                <span class="counter" data-target="100">100</span>%
                             </div>
-                            <p data-i18n="metric_patients" class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Patients Treated</p>
+                            <p class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Grievance Support</p>
                         </div>
                         <div>
                             <div class="font-heading text-2xl sm:text-[32px] font-extrabold text-brand-blue leading-none">
-                                <span class="counter" data-target="50">50</span>+
+                                <span class="counter" data-target="100">100</span>+
                             </div>
-                            <p data-i18n="metric_experts" class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Medical Experts</p>
+                            <p class="text-[11px] sm:text-[13px] text-slate-500 font-medium mt-1.5">Power Solutions</p>
                         </div>
                     </div>
 
                     <!-- Two CTA Pill Buttons -->
                     <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-0.5">
-                        <a href="appointment.html" data-i18n="cta_book" class="flex-1 sm:flex-initial text-center px-6 sm:px-7 py-3.5 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/25 hover:shadow-brand-blue/40 active:scale-95 transition-all duration-200 transform hover:-translate-y-0.5">
-                            Book Appointment
+                        <a href="online-applications.html" class="flex-1 sm:flex-initial text-center px-6 sm:px-7 py-3.5 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/25 hover:shadow-brand-blue/40 active:scale-95 transition-all duration-200 transform hover:-translate-y-0.5">
+                            Online Applications
                         </a>
                         <button type="button" onclick="openStoryModal()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-white hover:bg-brand-softBg text-brand-blue border border-brand-blue/40 font-semibold text-sm sm:text-[15px] active:scale-95 transition-all duration-200 transform hover:-translate-y-0.5">
                             <span class="w-5 h-5 rounded-full border border-brand-blue flex items-center justify-center">
-                                <i data-lucide="play" class="w-2.5 h-2.5 fill-brand-blue text-brand-blue ml-0.5"></i>
+                                <i data-lucide="" class="w-2.5 h-2.5 fill-brand-blue text-brand-blue ml-0.5"></i>
                             </span>
-                            <span data-i18n="cta_story">Watch Our Story</span>
+                            <span>Download Formats</span>
                         </button>
                     </div>
 
@@ -424,13 +385,20 @@
                                     <i data-lucide="phone" class="w-5 h-5 fill-white"></i>
                                 </a>
                                 <div>
-                                    <p data-i18n="hotline_label" class="text-[11px] sm:text-xs text-slate-400 font-medium">Emergency Hotline</p>
-                                    <a href="tel:+15559112468" class="font-heading text-base sm:text-lg font-bold text-brand-navy hover:text-brand-blue transition-colors">
-                                        +1 (555) 911-2468
-                                    </a>
+
+<a href="https://whatsapp.com/channel/0029Vb9DJ2KHQbS0ayXeJp1v"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="inline-flex items-center gap-2 font-heading text-base font-bold text-brand-navy hover:text-brand-blue transition-colors">
+
+    <i data-lucide="message-circle"></i>
+    Join WhatsApp Channel
+
+</a>
+
                                 </div>
                             </div>
-                            <button type="button" onclick="copyHotline()" title="Copy Phone Number" class="p-2.5 rounded-xl text-slate-400 hover:text-brand-blue hover:bg-brand-lightBlue/60 active:scale-90 transition-all">
+                            <button type="button" onclick="copyHotline()" title="Copy WhatsApp Channel Link" class="p-2.5 rounded-xl text-slate-400 hover:text-brand-blue hover:bg-brand-lightBlue/60 active:scale-90 transition-all">
                                 <i data-lucide="copy" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -457,22 +425,22 @@
                                 <i data-lucide="calendar-check" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <p data-i18n="float_next" class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Next Available</p>
-                                <p class="font-heading text-xs sm:text-[15px] font-extrabold text-brand-navy leading-snug">Today 2:30 PM</p>
-                                <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Dr. Sarah Johnson</p>
+                                <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Instant Access</p>
+                                <p class="font-heading text-xs sm:text-[15px] font-extrabold text-brand-navy leading-snug">24/7 Available</p>
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Grievance Helpdesk</p>
                             </div>
                         </div>
 
                         <div class="animate-float-2 absolute bottom-4 left-3 sm:bottom-7 sm:left-6 bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-3 sm:px-5 sm:py-4 shadow-float border border-slate-100 text-center">
-                            <div class="flex items-center justify-center gap-0.5 sm:gap-1 text-amber-400 mb-1">
-                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400"></i>
+                            <div class="flex items-center justify-center gap-0.5 sm:gap-1 text-brand-blue mb-1">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                             </div>
-                            <p class="font-heading text-base sm:text-lg font-extrabold text-brand-navy leading-none">4.9/5</p>
-                            <p data-i18n="float_reviews" class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-1">1,234 Reviews</p>
+                            <p class="font-heading text-base sm:text-lg font-extrabold text-brand-navy leading-none">100+</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-1">Digital Excellence</p>
                         </div>
 
                     </div>
@@ -490,41 +458,41 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                        <i data-lucide="microscope" class="w-6 h-6"></i>
+                        <i data-lucide="scale" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Advanced Diagnostics</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Know Your Rights</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
-                        Next-generation 3T MRI, low-dose CT scans, and automated NABL-accredited pathology labs for rapid accuracy.
+                        अचूक बिलिंग, सुरक्षित वीज पुरवठा आणि वेळेवर सेवा मिळणे हा प्रत्येक वीज ग्राहकाचा मूलभूत आणि ठाम अधिकार आहे.
                     </p>
                 </div>
 
                 <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                        <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                        <i data-lucide="search-check" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Expert Specialists</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Right to Information</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
-                        Over 50+ fellowship-trained consultants bringing decades of clinical excellence across 18 medical specialties.
+                        अचूक माहिती मिळवण्याचा अधिकार प्रत्येक वीज ग्राहकाला सक्षमीकरणाची ताकद देतो, ज्यातून अधिक कार्यक्षम ऊर्जा प्रणाली उभी राहते.
                     </p>
                 </div>
 
                 <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                        <i data-lucide="globe" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Modern Facilities</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Access & Transparency</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
-                        Zero-infection modular operation theaters, soothing private recovery suites, and 24/7 intensive cardiac care.
+                        जिथे माहिती सहज मिळते आणि कामकाज पारदर्शक असते, तिथे वीज ग्राहकांचे हक्क अधिक सुरक्षित व प्रभावी ठरतात.
                     </p>
                 </div>
 
                 <div class="group bg-white rounded-2xl p-5 border border-slate-100 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-2xl bg-brand-lightBlue text-brand-blue flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                        <i data-lucide="file-heart" class="w-6 h-6"></i>
+                        <i data-lucide="speech" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Digital Health Records</h3>
+                    <h3 class="font-heading text-lg font-bold text-brand-navy mb-1.5">Voice & Justice</h3>
                     <p class="text-sm text-slate-500 leading-relaxed">
-                        Instant access to prescriptions, lab reports, and tele-consultations anytime through the UrjaPlus Patient Portal.
+                        प्रत्येक वीज ग्राहकाच्या तक्रारीची दखल घेतली जाणे आणि नि:पक्षपाती न्याय मिळणे हा पारदर्शक व जबाबदार व्यवस्थेचा मुख्य आधार आहे.
                     </p>
                 </div>
             </div>
@@ -542,22 +510,22 @@
                     <div class="grid grid-cols-12 gap-4 items-center">
                         <div class="col-span-7">
                             <img 
-                                src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=700&q=80" 
-                                alt="UrjaPlus medical consultation"
-                                onerror="this.src='https://placehold.co/600x700/E8F0FE/155DFC?text=Patient+Care'"
+                                src="Images/our-commitment.webp" 
+                                alt="UrjaPlus Our Commitment"
+                                onerror="this.src='Images/our-commitment.webp'"
                                 class="rounded-[24px] shadow-soft w-full h-[280px] sm:h-[340px] object-cover"
                             />
                         </div>
                         <div class="col-span-5 space-y-4">
                             <div class="bg-brand-blue text-white rounded-[24px] p-4 sm:p-5 shadow-card">
                                 <i data-lucide="award" class="w-7 h-7 sm:w-8 sm:h-8 mb-2 opacity-90"></i>
-                                <p class="font-heading text-2xl sm:text-3xl font-extrabold">99.2%</p>
-                                <p class="text-[11px] sm:text-xs text-blue-100 mt-1">Patient Satisfaction & Recovery Index</p>
+                                <p class="font-heading text-2xl sm:text-3xl font-extrabold">100%</p>
+                                <p class="text-[11px] sm:text-xs text-blue-100 mt-1">Complete support and guidance</p>
                             </div>
                             <img 
-                                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" 
-                                alt="Modern diagnostic lab at UrjaPlus"
-                                onerror="this.src='https://placehold.co/500x450/E8F0FE/155DFC?text=Modern+Lab'"
+                                src="Images/support-and-guidance.webp" 
+                                alt="Images/support and guidance UrjaPlus"
+                                onerror="this.src='Images/support-and-guidance.webp'"
                                 class="rounded-[24px] shadow-soft w-full h-[160px] sm:h-[200px] object-cover"
                             />
                         </div>
@@ -566,13 +534,13 @@
 
                 <div class="lg:col-span-6 space-y-4">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider">
-                        About UrjaPlus
+                        Our Commitment
                     </span>
                     <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
-                        Redefining Modern Medicine Through <span class="text-brand-blue">Empathy & Precision</span>
+                        पारदर्शक प्रक्रियांमधून वीज ग्राहकांच्या हक्कांचे रक्षण करणे, <span class="text-brand-blue">हाच आमचा निर्धार.</span>
                     </h2>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Founded with a singular vision to make world-class healthcare accessible, transparent, and deeply humane, UrjaPlus stands as a trusted beacon of medical excellence. Every treatment plan is tailored around the individual—not just the diagnosis.
+                        गुंतागुंतीच्या प्रक्रियांऐवजी स्पष्टता आणि पारदर्शकतेला प्राधान्य देत आम्ही वीज ग्राहकांचे हित जपतो. तक्रार निवारण, माहितीचा अधिकार आणि सोप्या सेवांची अचूक माहिती देऊन प्रत्येक ग्राहकाला आत्मविश्वासाने वीज सेवा वापरता यावी, हाच आमचा उद्देश आहे.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -580,34 +548,34 @@
                             <span class="w-6 h-6 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
                                 <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
                             </span>
-                            <span class="text-sm font-medium text-brand-navy">ISO & JCI Accredited Standards</span>
+                            <span class="text-sm font-medium text-brand-navy">वीज ग्राहक हक्क व संरक्षण</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="w-6 h-6 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
                                 <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
                             </span>
-                            <span class="text-sm font-medium text-brand-navy">Cashless Insurance Support</span>
+                            <span class="text-sm font-medium text-brand-navy">निश्चित सेवा कालमर्यादा व पूर्तता</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="w-6 h-6 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
                                 <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
                             </span>
-                            <span class="text-sm font-medium text-brand-navy">24/7 Pharmacy & Ambulance</span>
+                            <span class="text-sm font-medium text-brand-navy">वीज सुरक्षा मानके व नियम</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="w-6 h-6 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
                                 <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
                             </span>
-                            <span class="text-sm font-medium text-brand-navy">Minimally Invasive Surgeries</span>
+                            <span class="text-sm font-medium text-brand-navy">नुकसान भरपाई व परतावा</span>
                         </div>
                     </div>
 
                     <div class="pt-2 flex flex-wrap items-center gap-4">
-                        <a href="doctors.html" class="px-6 py-3 rounded-full bg-brand-navy hover:bg-brand-blue text-white font-semibold text-sm active:scale-95 transition-all">
-                            Meet Our Specialists
+                        <a href="rti-info.html" class="px-6 py-3 rounded-full bg-brand-navy hover:bg-brand-blue text-white font-semibold text-sm active:scale-95 transition-all">
+                            RTI Made Simple
                         </a>
-                        <a href="departments.html" class="inline-flex items-center gap-2 text-brand-blue font-semibold text-sm hover:underline">
-                            Explore All Departments
+                        <a href="rti-index.html" class="inline-flex items-center gap-2 text-brand-blue font-semibold text-sm hover:underline">
+                            RTI Help & Support
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -625,23 +593,23 @@
             
             <div class="text-center max-w-2xl mx-auto mb-5">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
-                    Centers of Excellence
+                    Categories & Services
                 </span>
                 <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
-                    Specialized <span class="text-brand-blue">Medical Departments</span>
+                    तुमच्या प्रत्येक गरजेसाठी <span class="text-brand-blue">माहिती आणि मार्गदर्शन</span>
                 </h2>
                 <p class="text-slate-500 mt-2 text-sm sm:text-base">
-                    Select a clinical department below to explore our specialized treatments, diagnostic capabilities, and lead consultants.
+                    योग्य निर्णय घेता यावा म्हणून प्रत्येक वर्गवारीनुसार सखोल माहिती, उपयुक्त मुद्दे, ऊर्जा साक्षरता आणि व्यावहारिक मार्गदर्शन फक्त एका क्लिकवर.
                 </p>
             </div>
 
             <div class="flex lg:flex-wrap lg:justify-center overflow-x-auto no-scrollbar gap-2.5 sm:gap-3 mb-5 pb-1" id="dept-tabs">
-                <button type="button" onclick="selectDeptTab('cardiology')" data-dept="cardiology" class="dept-tab active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-blue text-white shadow-md shadow-brand-blue/20">Cardiology</button>
-                <button type="button" onclick="selectDeptTab('neurology')" data-dept="neurology" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Neurology</button>
-                <button type="button" onclick="selectDeptTab('orthopedics')" data-dept="orthopedics" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Orthopedics</button>
-                <button type="button" onclick="selectDeptTab('pediatrics')" data-dept="pediatrics" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Pediatrics</button>
-                <button type="button" onclick="selectDeptTab('dermatology')" data-dept="dermatology" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Dermatology</button>
-                <button type="button" onclick="selectDeptTab('emergency')" data-dept="emergency" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">Emergency Care</button>
+                <button type="button" onclick="selectDeptTab('Billing')" data-dept="Billing" class="dept-tab active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-blue text-white shadow-md shadow-brand-blue/20">बिलिंग आणि देयक प्रणाली</button>
+                <button type="button" onclick="selectDeptTab('Smart')" data-dept="Smart" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">स्मार्ट मीटर</button>
+                <button type="button" onclick="selectDeptTab('Redressal')" data-dept="Redressal" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">वीज तक्रार निवारण प्रक्रिया</button>
+                <button type="button" onclick="selectDeptTab('Collection')" data-dept="Collection" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">देयक वसुली धोरणे</button>
+                <button type="button" onclick="selectDeptTab('Theft')" data-dept="Theft" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">वीज चोरी प्रतिबंध</button>
+                <button type="button" onclick="selectDeptTab('Solar')" data-dept="Solar" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold active:scale-95 transition-all bg-brand-softBg text-slate-600 hover:bg-brand-lightBlue hover:text-brand-blue">सोलर रुफटॉप</button>
             </div>
 
             <div id="dept-content-box" class="bg-brand-softBg/60 border border-slate-100 rounded-[28px] p-5 sm:p-7 shadow-soft transition-all duration-300"></div>
@@ -657,14 +625,14 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
                 <div>
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
-                        Preventive & Clinical Care
+                        Billing and Utility
                     </span>
                     <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
-                        Featured Services & <span class="text-brand-blue">Health Packages</span>
+                        Tools & Knowledge Portal For<br><span class="text-brand-blue">Billing Professionals.</span>
                     </h2>
                 </div>
                 <p class="text-slate-500 max-w-md text-sm sm:text-base">
-                    Transparent pricing and insurance-covered preventive screenings designed for early detection and peace of mind.
+                    बिलिंग टीमची दैनंदिन कामे सोपी व प्रभावी करण्यासाठी खास विकसित केलेली स्मार्ट टूल्स आणि विश्वसनीय माहिती...
                 </p>
             </div>
 
@@ -672,56 +640,53 @@
                 <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold">Insurance Covered</span>
-                            <span class="font-heading text-2xl font-extrabold text-brand-blue">$129</span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold">Slide</span>
                         </div>
-                        <h3 class="font-heading text-xl font-bold text-brand-navy mb-2">UrjaPlus Essential Wellness</h3>
-                        <p class="text-sm text-slate-500 mb-5">Complete annual baseline checkup covering 45+ vital blood, liver, kidney, and thyroid biomarkers.</p>
+                        <h3 class="font-heading text-xl font-bold text-brand-navy mb-2">UrjaPlus Slide Gallery</h3>
+                        <p class="text-sm text-slate-500 mb-5">शिकण्याची नवी दिशा आणि रोजच्या कामाची गती देणाऱ्या, बिलिंग टीमसाठी अत्यंत उपयुक्त माहितीपर स्लाईड्स!</p>
                         <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Complete Hemogram & Lipid Profile</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> HbA1c Diabetes & Thyroid Screening</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Digital Chest X-Ray & 12-Lead ECG</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Senior Physician Consultation</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> परिपूर्ण बिलिंगची स्मार्ट चेकलिस्ट</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> वीज बिलातील प्रत्येक घटकाची ओळख</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> बिलिंग मापदंड आणि गणना</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> स्मार्ट मीटर इव्हेंट्सचा संयुक्त प्रभाव</li>
                         </ul>
                     </div>
-                    <a href="appointment.html" class="block text-center w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm active:scale-95 transition-all">Book This Package</a>
+                    <a href="slides.html" class="block text-center w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm active:scale-95 transition-all">Learn More Here</a>
                 </div>
 
                 <div class="bg-brand-navy text-white rounded-[24px] p-6 shadow-float relative overflow-hidden flex flex-col justify-between transform md:-translate-y-1">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/20 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold">Most Popular</span>
-                            <span class="font-heading text-2xl font-extrabold text-white">$249</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold">Workforce</span>
                         </div>
-                        <h3 class="font-heading text-xl font-bold text-white mb-2">Comprehensive Cardiac & Full Body</h3>
-                        <p class="text-sm text-slate-300 mb-5">Deep preventive screening ideal for adults 35+ with advanced heart and metabolic diagnostics.</p>
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">Workforce Pro Tools</h3>
+                        <p class="text-sm text-slate-300 mb-5">गुंतागुंतीच्या डेटाचे झटपट विश्लेषण करून रोजची कामे अधिक जलद आणि अचूक करणारी प्रगत टूल्स.</p>
                         <ul class="space-y-2.5 text-sm text-slate-200 mb-6">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> 75+ Lab Biomarkers + Vitamin D & B12</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> 2D Echocardiography & TMT Stress Test</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Whole Abdomen Ultrasound Scan</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Cardiologist & Dietitian Review</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Demand & Collection Dashboard</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Dashboard for Arrears Position</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Billing Performance Dashboard</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Zero Consumption Analysis Tool</li>
                         </ul>
                     </div>
-                    <a href="appointment.html" class="block text-center w-full py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-lg shadow-brand-blue/30 active:scale-95 transition-all">Book Priority Screening</a>
+                    <a href="tools.html" class="block text-center w-full py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-lg shadow-brand-blue/30 active:scale-95 transition-all">Learn More Here</a>
                 </div>
 
                 <div class="bg-white rounded-[24px] p-6 border border-slate-100 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">24/7 Available</span>
-                            <span class="font-heading text-2xl font-extrabold text-brand-blue">$59</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">Learning</span>
                         </div>
-                        <h3 class="font-heading text-xl font-bold text-brand-navy mb-2">Instant Tele-Health & Home Care</h3>
-                        <p class="text-sm text-slate-500 mb-5">Connect with UrjaPlus specialists via HD video or schedule home blood sample collection in 60 mins.</p>
+                        <h3 class="font-heading text-xl font-bold text-brand-navy mb-2">Billing Professionals Learning Platform</h3>
+                        <p class="text-sm text-slate-500 mb-5">बिलिंगमधील क्लिष्ट कोड्स आणि डेटा स्ट्रक्चरच्या स्पष्ट माहितीमुळे प्रत्येक काम होईल सोपे आणि गतिमान.</p>
                         <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Same-Day Specialist Video Consult</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Free Doorstep Sample Collection</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Digital Rx & Doorstep Pharmacy Delivery</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> 7-Day Free Follow-Up Chat</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Consumer Category Code</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Meter Make Code</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Receipt Types</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Meter Status</li>
                         </ul>
                     </div>
-                    <a href="appointment.html" class="block text-center w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm active:scale-95 transition-all">Schedule Online Visit</a>
+                    <a href="code-and-structure.html" class="block text-center w-full py-3 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm active:scale-95 transition-all">Learn More Here</a>
                 </div>
             </div>
         </div>
@@ -735,13 +700,13 @@
             
             <div class="text-center max-w-2xl mx-auto mb-5">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold uppercase tracking-wider mb-2">
-                    Our Medical Team
+                    Easy Applications
                 </span>
                 <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-brand-navy">
-                    Meet Our <span class="text-brand-blue">Dedicated Specialists</span>
+                    Simplified <span class="text-brand-blue">Application Forms</span>
                 </h2>
                 <p class="text-slate-500 mt-2 text-sm sm:text-base">
-                    Experienced physicians committed to listening carefully and delivering evidence-based care.
+                    वीज ग्राहकांच्या तक्रारी, विनंत्या व तांत्रिक कामांसाठी 100+ परिपूर्ण अर्ज फॉरमॅट्सचे सर्वसमावेशक संकलन.
                 </p>
             </div>
 
@@ -778,7 +743,7 @@
                         </div>
                         <h3 class="font-heading text-lg font-bold text-brand-navy">Dr. Aarav Mehta</h3>
                         <p class="text-xs text-slate-500 mt-1 mb-4">DM Neurology • 16+ Years Experience</p>
-                        <a href="appointment.html" class="block text-center w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs active:scale-95 transition-all">Book Visit</a>
+                        <a href="download.html" class="block text-center w-full py-2.5 rounded-full bg-brand-lightBlue hover:bg-brand-blue text-brand-blue hover:text-white font-semibold text-xs active:scale-95 transition-all">Book Visit</a>
                     </div>
                 </div>
 
@@ -1026,7 +991,7 @@
     </section>
 
     <!-- =================================================================
-         SECTION 8: FOOTER (Straight Sharp Corners: rounded-none, Full Width)
+         SECTION 8: FOOTER
     ================================================================== -->
     <footer class="bg-brand-navy text-slate-300 pt-6 pb-8 rounded-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1050,9 +1015,9 @@
                 
                 <div class="lg:col-span-4 space-y-3">
                     <a href="index.html" class="inline-flex items-center gap-2.5 font-heading text-2xl font-extrabold text-white">
-    <img src="images/urjaplus-logo.webp" alt="UrjaPlus Logo" class="w-9 h-9 rounded-xl object-contain bg-white p-1 shrink-0">
-    <span>Urja<span class="text-brand-blue">Plus</span></span>
-</a>
+                        <img src="images/urjaplus-logo.webp" alt="UrjaPlus Logo" class="w-9 h-9 rounded-xl object-contain bg-white p-1 shrink-0">
+                        <span>Urja<span class="text-brand-blue">Plus</span></span>
+                    </a>
                     <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
                         Excellence in healthcare with compassionate care. Accredited multi-specialty hospital & diagnostic center serving families 24/7.
                     </p>
@@ -1118,14 +1083,14 @@
                 <span class="nav-icon-wrap w-9 h-7 rounded-full flex items-center justify-center transition-all">
                     <i data-lucide="home" class="w-4 h-4"></i>
                 </span>
-                <span data-i18n="nav_home">Home</span>
+                <span>Home</span>
             </a>
 
             <a href="departments.html" data-nav-target="departments" class="bottom-nav-item flex flex-col items-center justify-center gap-0.5 py-1 active:scale-90 transition-all">
                 <span class="nav-icon-wrap w-9 h-7 rounded-full flex items-center justify-center transition-all">
                     <i data-lucide="layers" class="w-4 h-4"></i>
                 </span>
-                <span data-i18n="nav_departments">Departments</span>
+                <span>Departments</span>
             </a>
 
             <a href="appointment.html" aria-label="Book Appointment" class="flex flex-col items-center justify-center -mt-6 active:scale-90 transition-transform group">
@@ -1139,7 +1104,7 @@
                 <span class="nav-icon-wrap w-9 h-7 rounded-full flex items-center justify-center transition-all">
                     <i data-lucide="stethoscope" class="w-4 h-4"></i>
                 </span>
-                <span data-i18n="nav_doctors">Doctors</span>
+                <span>Doctors</span>
             </a>
 
             <a href="tel:+15559112468" class="bottom-nav-item flex flex-col items-center justify-center gap-0.5 py-1 text-rose-600 active:scale-90 transition-all">
@@ -1160,7 +1125,7 @@
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
-                    <h3 class="font-heading font-bold text-brand-navy">Inside UrjaPlus: Our Story of Care</h3>
+                    <h3 class="font-heading font-bold text-brand-navy">Simplify Your Applications with Ready-Made Formats</h3>
                 </div>
                 <button type="button" onclick="closeStoryModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -1168,20 +1133,20 @@
             </div>
             <div class="p-6 space-y-5">
                 <div class="relative rounded-2xl overflow-hidden bg-brand-navy aspect-video flex items-center justify-center">
-                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="UrjaPlus Hospital Tour" onerror="this.src='https://placehold.co/800x450/0F172A/FFFFFF?text=UrjaPlus+Virtual+Tour'" class="w-full h-full object-cover opacity-65" />
+                    <img src="Images/download-center.webp" alt="UrjaPlus download center" onerror="this.src='#'" class="w-full h-full object-cover opacity-65" />
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white">
                         <div class="w-16 h-16 rounded-full bg-brand-blue text-white flex items-center justify-center shadow-xl mb-3 animate-pulse">
-                            <i data-lucide="heart-pulse" class="w-8 h-8"></i>
+                            <i data-lucide="file-down" class="w-8 h-8"></i>
                         </div>
-                        <h4 class="font-heading text-xl sm:text-2xl font-extrabold">15+ Years of Healing & Innovation</h4>
+                        <h4 class="font-heading text-xl sm:text-2xl font-extrabold">Get the Right Form for Every Need</h4>
                         <p class="text-xs sm:text-sm text-slate-200 max-w-md mt-2">
-                            Equipped with 24/7 digital ICUs, robotic surgical suites, and 50+ compassionate specialists dedicated to putting patients first.
+                            तुमच्या प्रत्येक गरजेनुसार अचूक आणि तयार अर्ज फॉरमॅट एकाच ठिकाणी उपलब्ध करून देणारे UrjaPlus तुमचे काम अधिक सोपे करते.
                         </p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <div class="text-xs text-slate-500">Accredited Multi-Specialty Care • 4.9/5 Patient Rating</div>
-                    <a href="appointment.html" class="px-6 py-2.5 rounded-full bg-brand-blue text-white text-xs sm:text-sm font-semibold hover:bg-brand-darkBlue transition-colors">Schedule a Visit</a>
+                    <div class="text-xs text-slate-500">Simplify paperwork with UrjaPlus</div>
+                    <a href="download.html" class="px-6 py-2.5 rounded-full bg-brand-blue text-white text-xs sm:text-sm font-semibold hover:bg-brand-darkBlue transition-colors">Find Your Format</a>
                 </div>
             </div>
         </div>
@@ -1201,258 +1166,19 @@
     </div>
 
     <!-- =================================================================
-         JAVASCRIPT LOGIC, PERSISTENT LANGUAGE SWITCHER & AUTO-TRANSLATION
+         JAVASCRIPT LOGIC
     ================================================================== -->
     <script>
         lucide.createIcons();
 
-        const LANG_STORAGE_KEY = 'urjaplus_selected_lang';
-
-        const translations = {
-            en: {
-                nav_home: 'Home',
-                nav_about: 'About Us',
-                nav_articles: 'Articles',
-                nav_gallery: 'Media Gallery',
-                nav_contact: 'Contact Us',
-                nav_legal: 'Legal & Policies',
-                nav_tools: 'Analytical Tools',
-                strip_video: 'Video Consult',
-                strip_lab: 'Lab Checkup',
-                strip_specialties: 'Specialties',
-                lang_label: 'Language:',
-                badge_accredited: 'Accredited',
-                badge_emergency: '24/7 Emergency',
-                badge_rating: '4.9/5 Rating',
-                metric_exp: 'Years Experience',
-                metric_patients: 'Patients Treated',
-                metric_experts: 'Medical Experts',
-                cta_book: 'Book Appointment',
-                cta_story: 'Watch Our Story',
-                hotline_label: 'Emergency Hotline',
-                float_next: 'Next Available',
-                float_reviews: '1,234 Reviews'
-            },
-            mr: {
-                nav_home: 'Home',
-                nav_about: 'About Us',
-                nav_articles: 'Articles',
-                nav_gallery: 'Media Gallery',
-                nav_contact: 'Contact Us',
-                nav_legal: 'Legal & Policies',
-                nav_tools: 'Analytical Tools',
-                strip_video: 'Video Consult',
-                strip_lab: 'Lab Checkup',
-                strip_specialties: 'Specialties',
-                lang_label: 'Language:',
-                badge_accredited: 'Accredited',
-                badge_emergency: '24/7 Emergency',
-                badge_rating: '4.9/5 Rating',
-                metric_exp: 'Years Experience',
-                metric_patients: 'Patients Treated',
-                metric_experts: 'Medical Experts',
-                cta_book: 'Book Appointment',
-                cta_story: 'Watch Our Story',
-                hotline_label: 'Emergency Hotline',
-                float_next: 'Next Available',
-                float_reviews: '1,234 Reviews'
-            }
-        };
-
-        const autoMarathiPhrases = {
-            'Advanced Diagnostics': 'अत्याधुनिक निदान सुविधा',
-            'Expert Specialists': 'तज्ज्ञ डॉक्टर',
-            'Modern Facilities': 'आधुनिक सुविधा',
-            'Digital Health Records': 'डिजिटल आरोग्य नोंदी',
-            'About UrjaPlus': 'उर्जाप्लस बद्दल',
-            'Meet Our Specialists': 'आमच्या तज्ज्ञ डॉक्टरांना भेटा',
-            'Explore All Departments': 'सर्व विभाग पहा',
-            'Centers of Excellence': 'उत्कृष्टता केंद्रे',
-            'Specialized': 'विशेष',
-            'Medical Departments': 'वैद्यकीय विभाग',
-            'Featured Services &': 'प्रमुख सेवा आणि',
-            'Health Packages': 'आरोग्य पॅकेजेस',
-            'Our Medical Team': 'आमची वैद्यकीय टीम',
-            'Meet Our': 'भेटा आमच्या',
-            'Dedicated Specialists': 'समर्पित तज्ज्ञांना',
-            'Patient Stories': 'रुग्णांचे अनुभव',
-            'Trusted by': 'विश्वास असलेले',
-            '5,000+ Happy Families': '५,०००+ समाधानी कुटुंबे',
-            'Easy Scheduling': 'सोपे नियोजन',
-            'Book Your': 'आजच तुमची',
-            'Appointment': 'अपॉइंटमेंट',
-            'Today': 'बुक करा',
-            'Confirm Appointment': 'अपॉइंटमेंट निश्चित करा',
-            'Quick Links': 'त्वरित लिंक्स',
-            'Departments': 'विभाग',
-            'Wellness Newsletter': 'आरोग्य वृत्तपत्र',
-            'Available Today': 'आज उपलब्ध',
-            'Book Visit': 'भेट बुक करा',
-            'Book This Package': 'हे पॅकेज बुक करा',
-            'Book Priority Screening': 'प्राधान्य तपासणी बुक करा',
-            'Schedule Online Visit': 'ऑनलाइन भेट निश्चित करा'
-        };
-
-        function cacheOriginalTexts() {
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-                acceptNode(node) {
-                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-                    const parentTag = node.parentElement ? node.parentElement.tagName : '';
-                    if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(parentTag)) return NodeFilter.FILTER_REJECT;
-                    return NodeFilter.FILTER_ACCEPT;
-                }
-            });
-            let currentNode;
-            while ((currentNode = walker.nextNode())) {
-                if (!currentNode._origText) {
-                    currentNode._origText = currentNode.nodeValue;
-                }
-            }
-        }
-
-        function applyAutoTranslation(lang) {
-            cacheOriginalTexts();
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-                acceptNode(node) {
-                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-                    const parentTag = node.parentElement ? node.parentElement.tagName : '';
-                    if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(parentTag)) return NodeFilter.FILTER_REJECT;
-                    return NodeFilter.FILTER_ACCEPT;
-                }
-            });
-
-            let currentNode;
-            while ((currentNode = walker.nextNode())) {
-                if (lang === 'mr') {
-                    const trimmed = (currentNode._origText || currentNode.nodeValue).trim();
-                    if (autoMarathiPhrases[trimmed]) {
-                        currentNode.nodeValue = currentNode.nodeValue.replace(trimmed, autoMarathiPhrases[trimmed]);
-                    }
-                } else if (currentNode._origText) {
-                    currentNode.nodeValue = currentNode._origText;
-                }
-            }
-        }
-
-        function updateHeroTexts(lang) {
-            const headline = document.getElementById('hero-headline');
-            const subtext = document.getElementById('hero-subtext');
-            const badge = document.getElementById('active-lang-badge');
-            const hint = document.getElementById('lang-sync-hint');
-
-            if (badge) {
-                badge.textContent = lang === 'mr' ? 'मराठी' : 'English';
-            }
-            if (hint) {
-                hint.textContent = lang === 'mr'
-                    ? 'या साईटवरून उघडणाऱ्या सर्व पेजेसवर आपोआप लागू होते'
-                    : 'Auto-applies across all pages opened from this site';
-            }
-
-            if (!headline || !subtext) return;
-
-            if (lang === 'mr') {
-                headline.innerHTML = `
-                    करुणामय सेवेसह <br>
-                    <span class="relative inline-block text-brand-blue">
-                        आरोग्यसेवेत
-                        <span class="absolute left-0 -bottom-1 w-full h-[3.5px] bg-brand-blue rounded-full"></span>
-                    </span>
-                    <br>
-                    उत्कृष्टता
-                `;
-                subtext.textContent = 'उर्जाप्लस मध्ये आम्ही जागतिक दर्जाच्या वैद्यकीय नवोपक्रमाची आणि वैयक्तिक आपुलकीच्या सेवेची सांगड घालतो. आमच्या प्रमाणित तज्ज्ञ डॉक्टरांची टीम तुमच्या कुटुंबाच्या उत्तम आरोग्यासाठी कटिबद्ध आहे.';
-            } else {
-                headline.innerHTML = `
-                    Excellence in <br>
-                    <span class="relative inline-block text-brand-blue">
-                        Healthcare
-                        <span class="absolute left-0 -bottom-1 w-full h-[3.5px] bg-brand-blue rounded-full"></span>
-                    </span>
-                    With <br>
-                    Compassionate Care
-                `;
-                subtext.textContent = "At UrjaPlus, we combine world-class medical innovation with deeply personalized human care. Our multidisciplinary team of board-certified specialists is dedicated to your family's lifelong health and recovery.";
-            }
-        }
-
-        function updateLanguageButtons(lang) {
-            const btnEn = document.getElementById('btn-lang-en');
-            const btnMr = document.getElementById('btn-lang-mr');
-            if (!btnEn || !btnMr) return;
-
-            if (lang === 'mr') {
-                btnMr.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-brand-blue text-white shadow-sm';
-                btnEn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-white text-brand-navy hover:bg-brand-lightBlue hover:text-brand-blue border border-slate-200/80 shadow-2xs';
-            } else {
-                btnEn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-brand-blue text-white shadow-sm';
-                btnMr.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 bg-white text-brand-navy hover:bg-brand-lightBlue hover:text-brand-blue border border-slate-200/80 shadow-2xs';
-            }
-        }
-
-        function syncInternalLinksWithLanguage(lang) {
-            document.querySelectorAll('a[href$=".html"]').forEach(link => {
-                const href = link.getAttribute('href');
-                if (!href || href.startsWith('http') || href.startsWith('#')) return;
-                const cleanUrl = href.split('?')[0];
-                link.setAttribute('href', `${cleanUrl}?lang=${lang}`);
-            });
-        }
-
-        function setSiteLanguage(lang, showNotification = true) {
-            const validLang = lang === 'mr' ? 'mr' : 'en';
-            try {
-                localStorage.setItem(LANG_STORAGE_KEY, validLang);
-            } catch (e) {}
-
-            document.documentElement.lang = validLang === 'mr' ? 'mr' : 'en';
-            updateLanguageButtons(validLang);
-            syncInternalLinksWithLanguage(validLang);
-
-            const dict = translations[validLang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.textContent = dict[key];
-                }
-            });
-
-            updateHeroTexts(validLang);
-            applyAutoTranslation(validLang);
-
-            if (typeof selectDeptTab === 'function') {
-                const activeDept = document.querySelector('.dept-tab.active')?.dataset.dept || 'cardiology';
-                selectDeptTab(activeDept);
-            }
-
-            if (showNotification) {
-                showToast(
-                    validLang === 'mr' ? 'भाषा बदलली: मराठी' : 'Language Switched: English',
-                    validLang === 'mr'
-                        ? 'संपूर्ण वेबसाईट व उघडणारी इतर पेजेस मराठी भाषेत दिसतील.'
-                        : 'The entire website and all opened pages will appear in English.'
-                );
-            }
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlLang = urlParams.get('lang');
-            let savedLang = 'en';
-            try {
-                savedLang = urlLang || localStorage.getItem(LANG_STORAGE_KEY) || 'en';
-            } catch (e) {
-                savedLang = urlLang || 'en';
-            }
-
             const dateInput = document.getElementById('form-date');
             if (dateInput) {
                 const today = new Date().toISOString().split('T')[0];
                 dateInput.min = today;
                 dateInput.value = today;
             }
-
-            setSiteLanguage(savedLang, false);
+            selectDeptTab('Billing');
         });
 
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1503,11 +1229,11 @@
         }
 
         function copyHotline() {
-            const phone = "+1 (555) 911-2468";
+            const channelLink = "https://whatsapp.com/channel/0029Vb9DJ2KHQbS0ayXeJp1v";
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(phone).catch(() => {});
+                navigator.clipboard.writeText(channelLink).catch(() => {});
             }
-            showToast('Hotline Copied', `${phone} copied to your clipboard.`);
+            showToast('Link Copied', 'WhatsApp Channel link copied to your clipboard.');
         }
 
         function handleAppointmentSubmit(event) {
@@ -1537,53 +1263,53 @@
         }
 
         const departmentsData = {
-            cardiology: {
-                title: 'Cardiology & Vascular Institute',
-                subtitle: 'Comprehensive heart care from preventive screenings to complex interventional procedures.',
-                description: 'Our Cardiology wing features flat-panel digital cath labs, non-invasive 3D echocardiography, and a dedicated 24/7 Chest Pain Unit led by Dr. Sarah Johnson.',
-                highlights: ['24/7 Primary Angioplasty', 'Non-Invasive Echo & Holter', 'Heart Failure Clinic', 'Preventive Lipid Management'],
-                leadDoctor: 'Dr. Sarah Johnson',
-                image: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=800&q=80'
+            Billing: {
+                title: 'लाईट बिल जास्त येणाऱ्या कारणे । प्रत्येक घटक समजणे आवश्यकच.',
+                subtitle: 'वीज बिलाचे अचूक गणित! बिल वाढण्यामागची तांत्रिक कारणे आणि पैसे वाचवणारे बचतीचे सोपे उपाय.',
+                description: 'वीज बिलाची अंतिम रक्कम फक्त एका घटकावर ठरत नाही, तर त्यामागे वीज वितरण कंपनीचे एक ठरलेले गणित असते. हे तांत्रिक गणित समजल्यास आपल्याला बिल नियंत्रित करणे सोपे जाते.',
+                highlights: ['वीज बिलामधील प्रत्येक आकार आणि शुल्क समजून घेणे आवश्यकच.', 'वीज बिलातील त्रुटी कशा ओळखाव्या? तफावत ओळखण्याचे निकष.', 'वीज बिलाचे ऑनलाइन पेमेंट अयशस्वी झाल्यास पुढे काय करावे?', 'वीज बिलिंग प्रक्रियेतील ग्राहकांचे अधिकार आणि कर्तव्ये.'],
+                leadDoctor: 'Discover Categories',
+                image: 'Images/reasons-for-high-energy-bill-explained.webp'
             },
-            neurology: {
-                title: 'Neurology & Neuro-Rehabilitation',
-                subtitle: 'Precision diagnostics and compassionate recovery for brain, spine, and nerve disorders.',
-                description: 'Equipped with high-definition EEG, EMG, and rapid stroke thrombolysis protocols to protect neurological function when every minute counts.',
-                highlights: ['Rapid Stroke Response Unit', 'Migraine & Epilepsy Clinic', 'Spine & Nerve Diagnostics', 'Neuro-Physiotherapy'],
-                leadDoctor: 'Dr. Aarav Mehta',
-                image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80'
+            Smart: {
+                title: 'स्मार्ट मीटर बंधनकारक आहे का? अधिकृत नियम काय सांगतात?',
+                subtitle: 'स्मार्ट मीटर लावले नाही तर काय होईल? अधिकृत नियम, दंड आणि सरकारी धोरणांची सविस्तर माहिती प्रत्येकाला असलीच पाहिजे.',
+                description: 'स्मार्ट मीटर हे प्रगत टू-वे कम्युनिकेशन तंत्रज्ञानावर आधारित इलेक्ट्रॉनिक उपकरण असून, ते मानवी हस्तक्षेपाशिवाय वीज वापराचे अचूक मोजमाप नोंदवते आणि संबंधित माहितीचे डिजिटल पद्धतीने आदानप्रदान करते.',
+                highlights: ['स्मार्ट मीटर म्हणजे तंत्रज्ञानाची खरी ताकद.', 'स्मार्ट मीटर आणि प्रीपेड वीज । भविष्यात ग्राहकांसाठी काय बदलणार?', 'स्मार्ट मीटरबाबत पसरलेल्या अफवा आणि त्यामागचं वास्तव.', 'तुमच्या घरातील सर्वाधिक वीज खाणारं उपकरण कोणतं? स्मार्ट मीटर सांगेल'],
+                leadDoctor: 'Discover Categories',
+                image: 'Images/smart-meter-mandatory-rules-india.webp'
             },
-            orthopedics: {
-                title: 'Orthopedics & Sports Medicine',
-                subtitle: 'Restoring pain-free mobility with minimally invasive joint and arthroscopic care.',
-                description: 'From robotic-assisted knee replacements to sports ligament reconstruction, our orthopedic surgeons help you return stronger to daily life.',
-                highlights: ['Computer-Assisted Joint Replacement', 'Arthroscopic ACL Repair', 'Fracture & Trauma Care', 'Dedicated Gait & Rehab Lab'],
-                leadDoctor: 'Dr. Marcus Vance',
-                image: 'https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=800&q=80'
+            Redressal: {
+                title: 'तक्रार करूनही निराकरण नाही? कायदेशीर पर्याय कोणते?',
+                subtitle: 'तक्रार दुर्लक्षित झाल्यास, वीज तक्रार निवारण यंत्रणेच्या कायदेशीर पायऱ्या समजून घेणे न्याय मिळवण्याच्या दृष्टीने महत्त्वाचे आहे.',
+                description: 'भारतीय वीज कायदा, 2003 मधील कलम 42(5) ते 42(8) मधील तरतुदींनुसार, वीज ग्राहकांना त्यांच्या तक्रारींच्या निवारणासाठी  वैधानिक यंत्रणा उपलब्ध करून देण्यात आल्या आहेत. परंतु ग्राहकांना या पुरेशी अधिकृत व कायदेशीर माहिती नसल्याने ते न्यायापासून वंचित राहतात.',
+                highlights: ['चुकीचं वीज बिल, लाईट कट किंवा मीटर बिघाड? तक्रार कशी करावी.', 'वीज बिलावरील तक्रारीकडे दुर्लक्ष होत असल्यास काय कराल?', 'ऑनलाइन पद्धतीने वीज तक्रार कशी नोंदवायची? सोपी स्टेप-बाय-स्टेप माहिती.', 'तक्रार निवारणासाठी अधिकृत कालमर्यादा किती असते?'],
+                leadDoctor: 'Discover Categories',
+                image: 'Images/legal-options-for-unresolved-electricity-complaints.webp'
             },
-            pediatrics: {
-                title: 'Pediatrics & Child Wellness Center',
-                subtitle: 'Gentle, child-friendly medical care from newborn milestones through adolescence.',
-                description: 'A warm, stress-free environment featuring immunization clinics, pediatric nutrition counseling, and 24/7 neonatal care.',
-                highlights: ['Newborn & NICU Support', 'Complete Vaccination Schedules', 'Allergy & Asthma Care', 'Growth & Nutrition Tracking'],
-                leadDoctor: 'Dr. Elena Rostova',
-                image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80'
+            Collection: {
+                title: 'वीज बिलाची थकबाकी म्हणजे काय? किती दिवसांनी बिल थकबाकीमध्ये जाते?',
+                subtitle: 'देय तारखेपर्यंत न भरलेली वीज बिलाची रक्कम थकबाकीमध्ये वर्गीकृत होते. यानंतर वीज पुरवठा खंडित करण्याची प्रक्रिया सुरू होते.',
+                description: 'वीज बिलाची देय तारीख संपल्यानंतरही रक्कम न भरल्यास ती थकबाकी ठरते. मात्र, वीजपुरवठा तात्काळ खंडित होत नाही, यासाठी लागू नियमांनुसार नोटीस, निर्धारित मुदत आणि आवश्यक प्रक्रिया पूर्ण झाल्यानंतरच कारवाई केली जाते.',
+                highlights: ['वीज बिल थकबाकीच्या वसुलीपूर्वी मिळणाऱ्या नोटीस चा स्पष्ट अर्थ.', 'वीजबिल थकबाकीच्या व्याज आणि दंडात्मक आकाराचे संपूर्ण गणित.', 'वीजबिल थकलंय पण आर्थिक अडचण आहे, अशावेळी काय पर्याय आहेत?', 'देयक वसुलीसाठी जबरदस्तीने कारवाई केली जाऊ शकते का?'],
+                leadDoctor: 'Discover Categories',
+                image: 'Images/what-is-electricity-bill-arrears-due-date.webp'
             },
-            dermatology: {
-                title: 'Clinical Dermatology & Aesthetics',
-                subtitle: 'Evidence-based skin, hair, and laser treatments tailored for healthy radiance.',
-                description: 'Combining medical dermatology for chronic skin conditions with FDA-approved laser therapies under strict clinical safety.',
-                highlights: ['Acne & Pigmentation Therapy', 'Psoriasis & Eczema Care', 'Dermatoscopy Skin Screening', 'Advanced Laser Dermatology'],
-                leadDoctor: 'Dr. Sarah Johnson',
-                image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80'
+            Theft: {
+                title: 'नकळत किंवा चुकून वीज चोरी झाली असेल तर काय करावे?',
+                subtitle: 'अनधिकृत वीज वापर ही तांत्रिक चूक असू शकते. अशा वेळी घाबरण्याऐवजी कायदेशीर मार्गाचा अवलंब करणे योग्य ठरते.',
+                description: 'नकळत वीज चोरीचा आरोप किंवा अनधिकृत वापर आढळल्यास घाबरू नका. मीटर, वायरिंग आणि कागदपत्रांची तपासणी करा, नोटीस समजून घ्या आणि पुराव्यांसह वेळेत लेखी उत्तर द्या. योग्य कायदेशीर सल्ल्याने आपले हक्क जपा.',
+                highlights: ['वीज चोरी म्हणजे नेमकं काय? कोणते प्रकार कायद्यानुसार गुन्हा ठरतात?', 'वीज चोरी कशी ओळखली जाते? तपासणी प्रक्रिया काय असते?', 'तपासणीवेळी ग्राहक उपस्थित नसल्यास काय होते?', 'वीज चोरीच्या केसमध्ये ग्राहकांचे हक्क कोणते?'],
+                leadDoctor: 'Discover Categories',
+                image: 'Images/unintentional-electricity-theft-what-to-do-next.webp'
             },
-            emergency: {
-                title: '24/7 Emergency & Trauma Care',
-                subtitle: 'Immediate life-saving response backed by ICU specialists and GPS ambulances.',
-                description: 'Our emergency bay operates round-the-clock with zero triage delay, bedside ultrasound, and direct access to modular operating suites.',
-                highlights: ['Under-5-Minute Triage', 'Advanced Cardiac Life Support', '24/7 Blood Bank & Radiology', 'Direct Hotline +1 (555) 911-2468'],
-                leadDoctor: 'Dr. Aarav Mehta',
-                image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80'
+            Solar: {
+                title: 'घरावर सोलर बसवल्यानंतर वीज बिल पूर्णतः शून्य होऊ शकते का?',
+                subtitle: 'वाढत्या वीज बिलावर सोलर हा योग्य पर्याय असल्याने, बिल शून्यावर आणणाऱ्या सोप्या टिप्स सर्वांनाच माहित हव्यात.',
+                description: 'सोलर पॅनेल्स दिवसा घराची विजेची गरज पूर्ण करतात, तर अतिरिक्त वीज वितरण कंपनीच्या ग्रिडला पाठवली जाते आणि तिचे युनिट बिलात समायोजित केले जातात.',
+                highlights: ['रूफटॉप सोलर म्हणजे नेमकं काय आणि ते कसं काम करतं?', 'नेट मीटरिंग म्हणजे काय आणि ते ग्राहकांसाठी कसे फायदेशीर आहे?', 'सोलर सिस्टीम बिघडल्यास तक्रार कुठे आणि कशी करावी?', 'सोलर पॅनल पावसाळ्यात आणि ढगाळ हवेत किती वीज देतात?'],
+                leadDoctor: 'Discover Categories',
+                image: 'Images/can-rooftop-solar-make-your-electricity-bill-zero.webp'
             }
         };
 
@@ -1602,7 +1328,7 @@
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-5">
-                        <span class="inline-block px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">UrjaPlus Department</span>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-lightBlue text-brand-blue text-xs font-bold">UrjaPlus Insights</span>
                         <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy">${data.title}</h3>
                         <p class="text-brand-blue font-medium text-sm sm:text-base">${data.subtitle}</p>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${data.description}</p>
@@ -1615,8 +1341,8 @@
                             `).join('')}
                         </div>
                         <div class="pt-3 flex flex-wrap items-center gap-4">
-                            <a href="appointment.html" class="px-6 py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-md active:scale-95 transition-all">Consult ${data.leadDoctor}</a>
-                            <a href="tel:+15559112468" class="text-sm font-semibold text-slate-600 hover:text-brand-blue">Call Desk: +1 (555) 911-2468</a>
+                            <a href="categories.html" class="px-6 py-3 rounded-full bg-brand-blue hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-md active:scale-95 transition-all">${data.leadDoctor}</a>
+                            <a href="search.html" class="text-sm font-semibold text-slate-600 hover:text-brand-blue">Quick Article Search</a>
                         </div>
                     </div>
                     <div class="lg:col-span-5">
@@ -1626,12 +1352,6 @@
                     </div>
                 </div>
             `;
-            let currentLang = 'en';
-            try {
-                currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
-            } catch (e) {}
-            if (currentLang === 'mr') applyAutoTranslation('mr');
-            syncInternalLinksWithLanguage(currentLang);
         }
 
         const counters = document.querySelectorAll('.counter');
